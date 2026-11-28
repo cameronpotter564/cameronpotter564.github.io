@@ -19,8 +19,7 @@ body {
 }
 
 .section__inner,
-.site-nav__inner,
-.hero-layout {
+.site-nav__inner {
   max-width: $page-width;
   margin: 0 auto;
   padding: 0 2.4rem;
@@ -76,28 +75,33 @@ body {
   }
 }
 
+// ----- Banner photo across the top -----
+.banner {
+  img {
+    display: block;
+    width: 100%;
+    height: 75vh;
+    min-height: 32rem;
+    max-height: 80rem;
+    object-fit: cover;
+    object-position: center 25%;
+  }
+
+  @include respond(phone) {
+    img {
+      height: 36vh;
+      min-height: 24rem;
+    }
+  }
+}
+
 // ----- Intro -----
 #hero {
-  padding: 10rem 0 12rem;
+  padding: 6.4rem 0 4.8rem;
 
-  @include respond(tab-port) {
-    padding: 6rem 0 8rem;
+  @include respond(phone) {
+    padding: 4rem 0 2.4rem;
   }
-}
-
-.hero-layout {
-  display: flex;
-  align-items: center;
-  gap: 6.4rem;
-
-  @include respond(tab-port) {
-    flex-direction: column;
-    gap: 4rem;
-  }
-}
-
-.hero-text {
-  flex: 1 1 58%;
 }
 
 .hero-label {
@@ -163,28 +167,6 @@ body {
 
     &:hover {
       background: rgba(2, 170, 176, 0.08);
-    }
-  }
-}
-
-.hero-image {
-  flex: 0 1 38%;
-
-  img {
-    display: block;
-    width: 100%;
-    max-height: 64vh;
-    object-fit: cover;
-    border-radius: 1.2rem;
-    box-shadow: 0 2rem 4rem rgba(39, 35, 65, 0.18);
-  }
-
-  @include respond(tab-port) {
-    width: 100%;
-    max-width: 48rem;
-
-    img {
-      max-height: 44vh;
     }
   }
 }
@@ -355,6 +337,32 @@ body {
 }
 
 // ----- About -----
+.about__layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 5.6rem;
+
+  @include respond(tab-port) {
+    flex-direction: column;
+    gap: 3.2rem;
+  }
+}
+
+.about__photo {
+  flex: 0 0 32rem;
+  width: 32rem;
+  max-width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 1.2rem;
+  box-shadow: 0 2rem 4rem rgba(39, 35, 65, 0.15);
+
+  @include respond(tab-port) {
+    flex-basis: auto;
+    width: 28rem;
+  }
+}
+
 .about__text {
   max-width: 76rem;
 
