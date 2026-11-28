@@ -35,30 +35,31 @@
       </div>
     </nav>
 
+    <!-- **** Banner photo **** -->
+    <!-- To change it, upload a new wide photo named banner.jpg to src/assets/. -->
+    <div class="banner">
+      <img
+        src="assets/banner.jpg"
+        alt="Cameron Potter in the HyTech Racing car in front of Tech Tower at Georgia Tech"
+      />
+    </div>
+
     <!-- **** Intro **** -->
     <section id="hero">
-      <div class="hero-layout">
-        <div class="hero-text">
-          <p class="hero-label">Mechanical Engineering Portfolio</p>
-          <h1 class="hero-title load-hidden">
-            Hi, I&rsquo;m <span class="text-color-main">Cameron Potter</span>.
-          </h1>
-          <!-- The one-liner under your name. Change it any time. -->
-          <p class="hero-summary hero-cta load-hidden">
-            I design parts, then I go make them myself. Mechanical Engineering
-            at Georgia Tech and Manufacturing Lead for HyTech Racing.
-          </p>
-          <p class="hero-buttons hero-cta load-hidden">
-            <a class="btn btn--solid" href="#projects">See my projects</a>
-            <a class="btn btn--outline" href="assets/resume.pdf" target="_blank" rel="noreferrer">Resume</a>
-          </p>
-        </div>
-        <div class="hero-image">
-          <img
-            src="assets/hytech-car.jpg"
-            alt="HyTech Racing Formula SAE car on the grass beside the track"
-          />
-        </div>
+      <div class="section__inner">
+        <p class="hero-label">Mechanical Engineering Portfolio</p>
+        <h1 class="hero-title load-hidden">
+          Hi, I&rsquo;m <span class="text-color-main">Cameron Potter</span>.
+        </h1>
+        <!-- The one-liner under your name. Change it any time. -->
+        <p class="hero-summary hero-cta load-hidden">
+          Mechanical Engineering at Georgia Tech and Manufacturing Lead for
+          HyTech Racing.
+        </p>
+        <p class="hero-buttons hero-cta load-hidden">
+          <a class="btn btn--solid" href="#projects">See my projects</a>
+          <a class="btn btn--outline" href="assets/resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+        </p>
       </div>
     </section>
 
@@ -96,6 +97,7 @@
               <p>
                 Led manufacturing of all in-house parts, programming and running CNC machines through CAM. Contributed to perfect Real Case scores at both IC and Electric competitions, 1st Place in Cost at IC, and the Gene Haas Foundation Award for Excellence in Manufacturing.
               </p>
+              <a class="timeline-item__link" href="projects/ksu-motorsports.html">Related project &rarr;</a>
             </div>
           </div>
 
@@ -148,7 +150,7 @@
               <span class="project-card__tag">Internship &middot; Heatcraft</span>
               <h3 class="project-card__title">Controller Data Logger</h3>
               <p class="project-card__text">
-                An Arduino logger with two custom breakout boards that records a unit controller&rsquo;s relay and analog signals to tune cycles and measure water use.
+                An Arduino logger with two custom breakout boards that records a unit controller&rsquo;s relay and analog signals, used to cut water use and improve the sump flush cycle.
               </p>
               <span class="project-card__more">Read more &rarr;</span>
             </div>
@@ -164,12 +166,28 @@
               <span class="project-card__tag">Class &middot; Georgia Tech</span>
               <h3 class="project-card__title">ME 2110 Competition Robot</h3>
               <p class="project-card__text">
-                Lead designer on a team competition robot. I came up with the core design, built the lift and wrote the firmware. 3rd of 9 teams.
+                Lead designer on a team competition robot. I came up with the core design, built the lift and wrote the firmware.
               </p>
               <span class="project-card__more">Read more &rarr;</span>
             </div>
           </a>
           <!-- ===== END project: ME 2110 Competition Robot ===== -->
+
+          <!-- ===== START project: KSU Motorsports (full page: src/projects/ksu-motorsports.html) ===== -->
+          <a class="project-card load-hidden" href="projects/ksu-motorsports.html">
+            <div class="project-card__image">
+              <img src="assets/projects/ksu-motorsports-card.jpg" alt="KSU Motorsports" />
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__tag">Student Team &middot; KSU Motorsports</span>
+              <h3 class="project-card__title">KSU Motorsports</h3>
+              <p class="project-card__text">
+                A year leading manufacturing for Kennesaw State&rsquo;s Formula SAE team, including a composites project. 1st Place in Cost and the Gene Haas Foundation Award for manufacturing.
+              </p>
+              <span class="project-card__more">Read more &rarr;</span>
+            </div>
+          </a>
+          <!-- ===== END project: KSU Motorsports ===== -->
 
           <!-- ===== START project: Stream Deck (full page: src/projects/stream-deck.html) ===== -->
           <a class="project-card load-hidden" href="projects/stream-deck.html">
@@ -194,13 +212,19 @@
     <section id="about" class="section">
       <div class="section__inner about">
         <h2 class="section-title">About me</h2>
+        <div class="about__layout">
+        <img
+          class="about__photo"
+          src="assets/profile.jpg"
+          alt="Cameron Potter sitting in the HyTech Racing car"
+        />
         <div class="about__text">
           <p>
             I&rsquo;m a Mechanical Engineering student at Georgia Tech, and I&rsquo;m
             happiest when an idea leaves the screen and turns into a real
             part. I started out drafting lighting fixtures in CAD, found my
-            way to Formula SAE, and have spent most of my time since in the
-            machine shop building race cars.
+            way to Formula SAE, and have since spent time in the machine shop
+            building race cars.
           </p>
           <p>
             What I enjoy most is the messy middle of engineering: figuring
@@ -226,6 +250,7 @@
             <li>Data logging &amp; vibration testing</li>
             <li>Teamcenter</li>
           </ul>
+        </div>
         </div>
       </div>
     </section>
