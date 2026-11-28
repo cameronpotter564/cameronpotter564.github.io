@@ -1,13 +1,6 @@
 <!--
-  Hello!
-  -
-  Simplefolio is a clean and responsive portfolio template for Developers!
-  Created by Jacobo Martinez.
-  -
-  Github Repo: https://github.com/cobiwave/simplefolio/
-  Readme: https://github.com/cobiwave/simplefolio/README.md
-  -
-  For business & inquires, contact me -> jacobojavier98@gmail.com
+  Cameron Potter's engineering portfolio.
+  Built on Simplefolio by Jacobo Martinez: https://github.com/cobiwave/simplefolio
 -->
 <!DOCTYPE html>
 <html lang="en" class="sr">
@@ -16,15 +9,9 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="shortcut icon" type="image/png" href="assets/favicon.png" />
-
     <title>Cameron Potter | Mechanical Engineering</title>
     <meta name="keywords" content="Cameron Potter, mechanical engineering, Georgia Tech, Formula SAE, manufacturing, CAD" />
     <meta name="description" content="Cameron Potter, Mechanical Engineering student at Georgia Tech and Formula SAE manufacturing lead." />
-
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
-    />
     <link rel="stylesheet" href="styles.scss" />
     <script
       defer
@@ -35,19 +22,35 @@
   <body>
     <div id="top"></div>
 
-    <!-- **** Hero Section **** -->
-    <section id="hero" class="jumbotron">
-      <div class="container hero-layout">
+    <!-- **** Menu bar **** -->
+    <nav class="site-nav">
+      <div class="site-nav__inner">
+        <a class="site-nav__name" href="#top">Cameron Potter</a>
+        <div class="site-nav__links">
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="assets/resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- **** Intro **** -->
+    <section id="hero">
+      <div class="hero-layout">
         <div class="hero-text">
+          <p class="hero-label">Mechanical Engineering Portfolio</p>
           <h1 class="hero-title load-hidden">
-            Hi, my name is <span class="text-color-main">Cameron Potter</span>
-            <br />
-            I design parts, then I go make them myself.
+            Hi, I&rsquo;m <span class="text-color-main">Cameron Potter</span>.
           </h1>
-          <p class="hero-cta load-hidden">
-            <a rel="noreferrer" class="cta-btn cta-btn--hero" href="#about"
-              >Know more</a
-            >
+          <!-- The one-liner under your name. Change it any time. -->
+          <p class="hero-summary hero-cta load-hidden">
+            I design parts, then I go make them myself. Mechanical Engineering
+            at Georgia Tech and Manufacturing Lead for HyTech Racing.
+          </p>
+          <p class="hero-buttons hero-cta load-hidden">
+            <a class="btn btn--solid" href="#projects">See my projects</a>
+            <a class="btn btn--outline" href="assets/resume.pdf" target="_blank" rel="noreferrer">Resume</a>
           </p>
         </div>
         <div class="hero-image">
@@ -58,238 +61,185 @@
         </div>
       </div>
     </section>
-    <!-- /END Hero Section -->
 
-    <!-- **** About Section **** -->
-    <section id="about">
-      <div class="container">
-        <h2 class="section-title load-hidden">About me</h2>
-        <div class="row about-wrapper">
-          <div class="col-md-6 col-sm-12">
-            <div class="about-wrapper__image load-hidden">
-              <img
-                alt="Profile Image"
-                class="img-fluid rounded shadow-lg"
-                height="auto"
-                width="300px"
-                src="assets/profile.jpg"
-                alt="Profile Image"
-              />
+    <!-- **** Experience **** -->
+    <section id="experience" class="section">
+      <div class="section__inner">
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline">
+          <div class="timeline-item load-hidden">
+            <div class="timeline-item__date">Aug 2026 &ndash; Present</div>
+            <div class="timeline-item__content">
+              <h3 class="timeline-item__title">Engineering Intern <span>&middot; Heatcraft</span></h3>
+              <p>
+                Run engineering change notices and requests in Siemens Teamcenter, model design changes in Solid Edge, and built a custom data logger to understand and improve a third-party unit controller.
+              </p>
+              <a class="timeline-item__link" href="projects/heatcraft-data-logger.html">Related project &rarr;</a>
             </div>
           </div>
-          <div class="col-md-6 col-sm-12">
-            <div class="about-wrapper__info load-hidden">
-              <p class="about-wrapper__info-text">
-                I'm a Mechanical Engineering student at Georgia Tech, and I'm
-                happiest when an idea leaves the screen and turns into a real
-                part. I started out drafting lighting fixtures in CAD, found my
-                way to Formula SAE, and have spent most of my time since in the
-                machine shop building race cars.
+
+          <div class="timeline-item load-hidden">
+            <div class="timeline-item__date">Jan 2026 &ndash; Present</div>
+            <div class="timeline-item__content">
+              <h3 class="timeline-item__title">Manufacturing Lead <span>&middot; HyTech Racing, Georgia Tech Formula SAE</span></h3>
+              <p>
+                Lead manufacturing of every in-house part on the car across waterjet, manual mill, manual lathe and CNC. Trained 10+ teammates on the machines and on design for manufacturing. Started on the chassis team, developing jigging and weld sequencing to hold &plusmn;2&nbsp;mm frame tolerances.
               </p>
-              <p class="about-wrapper__info-text">
-                What I enjoy most is the messy middle of engineering: figuring
-                out why a design is hard to build, chasing down a vibration
-                nobody can explain, and teaching teammates how to make the parts
-                they design. I'm always looking for problems where design and
-                manufacturing meet.
+              <a class="timeline-item__link" href="projects/trj.html">Related project &rarr;</a>
+            </div>
+          </div>
+
+          <div class="timeline-item load-hidden">
+            <div class="timeline-item__date">Jan 2025 &ndash; Dec 2025</div>
+            <div class="timeline-item__content">
+              <h3 class="timeline-item__title">Manufacturing Lead <span>&middot; KSU Motorsports, Kennesaw State Formula SAE</span></h3>
+              <p>
+                Led manufacturing of all in-house parts, programming and running CNC machines through CAM. Contributed to perfect Real Case scores at both IC and Electric competitions, 1st Place in Cost at IC, and the Gene Haas Foundation Award for Excellence in Manufacturing.
               </p>
-              <span class="d-flex mt-3">
-                <a
-                  rel="noreferrer"
-                  target="_blank"
-                  class="cta-btn cta-btn--resume"
-                  href="assets/resume.pdf"
-                >
-                  View Resume
-                </a>
-              </span>
+            </div>
+          </div>
+
+          <div class="timeline-item load-hidden">
+            <div class="timeline-item__date">Jul &ndash; Aug 2023</div>
+            <div class="timeline-item__content">
+              <h3 class="timeline-item__title">CAD Drafting Contractor <span>&middot; Peachtree Lighting</span></h3>
+              <p>
+                Designed a new lighting series in Autodesk Inventor. Replaced a complex model with a simpler design that cut manufacturing and assembly time by about 50%.
+              </p>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <!-- /END About Section -->
 
-    <!-- **** Projects Section **** -->
-    <section id="projects">
-      <div class="container">
-        <div class="project-wrapper">
-          <h2 class="section-title dark-blue-text">Projects</h2>
+    <!-- **** Projects **** -->
+    <section id="projects" class="section section--tinted">
+      <div class="section__inner">
+        <h2 class="section-title">Projects</h2>
 
-          <!--
-            TO REORDER PROJECTS: each project below sits between a START line
-            and an END line. Select everything from START to END (including
-            both lines), cut it, and paste it where you want it to appear.
-            Projects show on the page top to bottom in this order.
-          -->
-
+        <!--
+          TO REORDER PROJECTS: each project below sits between a START line
+          and an END line. Select everything from START to END (including
+          both lines), cut it, and paste it where you want it to appear.
+        -->
+        <div class="project-grid">
           <!-- ===== START project: Torsional Rigidity Jig (full page: src/projects/trj.html) ===== -->
-          <div class="row">
-            <div class="col-lg-4 col-sm-12">
-              <div class="project-wrapper__text load-hidden">
-                <h3 class="project-wrapper__text-title">Torsional Rigidity Jig</h3>
-                <div>
-                  <p class="mb-4">
-                    A test jig that twists a Formula SAE chassis to measure its stiffness and check it against our simulations. Now being redesigned for HyTech&rsquo;s first monocoque.
-                  </p>
-                </div>
-                <a class="cta-btn cta-btn--hero" href="projects/trj.html">
-                  Read more
-                </a>
-              </div>
+          <a class="project-card load-hidden" href="projects/trj.html">
+            <div class="project-card__image">
+              <img src="assets/projects/trj-card.jpg" alt="Torsional Rigidity Jig" />
             </div>
-            <div class="col-lg-8 col-sm-12">
-              <div class="project-wrapper__image load-hidden">
-                <a href="projects/trj.html">
-                  <div
-                    data-tilt
-                    data-tilt-max="4"
-                    data-tilt-glare="true"
-                    data-tilt-max-glare="0.5"
-                    class="thumbnail rounded js-tilt"
-                  >
-                    <img
-                      alt="Torsional rigidity jig project"
-                      class="img-fluid"
-                      src="assets/projects/trj-card.jpg"
-                    />
-                  </div>
-                </a>
-              </div>
+            <div class="project-card__body">
+              <span class="project-card__tag">Student Team &middot; HyTech Racing</span>
+              <h3 class="project-card__title">Torsional Rigidity Jig</h3>
+              <p class="project-card__text">
+                A jig that twists an FSAE chassis to measure its stiffness against simulation. Now being redesigned for HyTech&rsquo;s first monocoque.
+              </p>
+              <span class="project-card__more">Read more &rarr;</span>
             </div>
-          </div>
+          </a>
           <!-- ===== END project: Torsional Rigidity Jig ===== -->
 
           <!-- ===== START project: Controller Data Logger (full page: src/projects/heatcraft-data-logger.html) ===== -->
-          <div class="row">
-            <div class="col-lg-4 col-sm-12">
-              <div class="project-wrapper__text load-hidden">
-                <h3 class="project-wrapper__text-title">Controller Data Logger</h3>
-                <div>
-                  <p class="mb-4">
-                    An Arduino-based logger with two custom breakout boards that records a unit controller&rsquo;s relay and analog signals. The data tuned the unit&rsquo;s cycles, measured its water use, and shaped new control logic.
-                  </p>
-                </div>
-                <a class="cta-btn cta-btn--hero" href="projects/heatcraft-data-logger.html">
-                  Read more
-                </a>
-              </div>
+          <a class="project-card load-hidden" href="projects/heatcraft-data-logger.html">
+            <div class="project-card__image">
+              <img src="assets/projects/heatcraft-data-logger-card.jpg" alt="Controller Data Logger" />
             </div>
-            <div class="col-lg-8 col-sm-12">
-              <div class="project-wrapper__image load-hidden">
-                <a href="projects/heatcraft-data-logger.html">
-                  <div
-                    data-tilt
-                    data-tilt-max="4"
-                    data-tilt-glare="true"
-                    data-tilt-max-glare="0.5"
-                    class="thumbnail rounded js-tilt"
-                  >
-                    <img
-                      alt="Controller data logger project"
-                      class="img-fluid"
-                      src="assets/projects/heatcraft-data-logger-card.jpg"
-                    />
-                  </div>
-                </a>
-              </div>
+            <div class="project-card__body">
+              <span class="project-card__tag">Internship &middot; Heatcraft</span>
+              <h3 class="project-card__title">Controller Data Logger</h3>
+              <p class="project-card__text">
+                An Arduino logger with two custom breakout boards that records a unit controller&rsquo;s relay and analog signals to tune cycles and measure water use.
+              </p>
+              <span class="project-card__more">Read more &rarr;</span>
             </div>
-          </div>
+          </a>
           <!-- ===== END project: Controller Data Logger ===== -->
 
           <!-- ===== START project: ME 2110 Competition Robot (full page: src/projects/me-2110-robot.html) ===== -->
-          <div class="row">
-            <div class="col-lg-4 col-sm-12">
-              <div class="project-wrapper__text load-hidden">
-                <h3 class="project-wrapper__text-title">ME 2110 Competition Robot</h3>
-                <div>
-                  <p class="mb-4">
-                    Lead designer on a team competition robot for Georgia Tech ME 2110. I came up with the core design, designed and built the lift mechanism, and wrote the firmware. We placed 3rd of 9 teams.
-                  </p>
-                </div>
-                <a class="cta-btn cta-btn--hero" href="projects/me-2110-robot.html">
-                  Read more
-                </a>
-              </div>
+          <a class="project-card load-hidden" href="projects/me-2110-robot.html">
+            <div class="project-card__image">
+              <img src="assets/projects/me2110-robot-card.jpg" alt="ME 2110 Competition Robot" />
             </div>
-            <div class="col-lg-8 col-sm-12">
-              <div class="project-wrapper__image load-hidden">
-                <a href="projects/me-2110-robot.html">
-                  <div
-                    data-tilt
-                    data-tilt-max="4"
-                    data-tilt-glare="true"
-                    data-tilt-max-glare="0.5"
-                    class="thumbnail rounded js-tilt"
-                  >
-                    <img
-                      alt="The ME 2110 competition robot"
-                      class="img-fluid"
-                      src="assets/projects/me2110-robot-card.jpg"
-                    />
-                  </div>
-                </a>
-              </div>
+            <div class="project-card__body">
+              <span class="project-card__tag">Class &middot; Georgia Tech</span>
+              <h3 class="project-card__title">ME 2110 Competition Robot</h3>
+              <p class="project-card__text">
+                Lead designer on a team competition robot. I came up with the core design, built the lift and wrote the firmware. 3rd of 9 teams.
+              </p>
+              <span class="project-card__more">Read more &rarr;</span>
             </div>
-          </div>
+          </a>
           <!-- ===== END project: ME 2110 Competition Robot ===== -->
 
           <!-- ===== START project: Stream Deck (full page: src/projects/stream-deck.html) ===== -->
-          <div class="row">
-            <div class="col-lg-4 col-sm-12">
-              <div class="project-wrapper__text load-hidden">
-                <h3 class="project-wrapper__text-title">Stream Deck</h3>
-                <div>
-                  <p class="mb-4">
-                    A custom macro keypad I&rsquo;m designing from scratch, from the circuit board in Altium to the app that assigns its buttons. In progress.
-                  </p>
-                </div>
-                <a class="cta-btn cta-btn--hero" href="projects/stream-deck.html">
-                  Read more
-                </a>
-              </div>
+          <a class="project-card load-hidden" href="projects/stream-deck.html">
+            <div class="project-card__image">
+              <img src="assets/projects/stream-deck-card.jpg" alt="Stream Deck" />
             </div>
-            <div class="col-lg-8 col-sm-12">
-              <div class="project-wrapper__image load-hidden">
-                <a href="projects/stream-deck.html">
-                  <div
-                    data-tilt
-                    data-tilt-max="4"
-                    data-tilt-glare="true"
-                    data-tilt-max-glare="0.5"
-                    class="thumbnail rounded js-tilt"
-                  >
-                    <img
-                      alt="Stream Deck project"
-                      class="img-fluid"
-                      src="assets/projects/stream-deck-card.jpg"
-                    />
-                  </div>
-                </a>
-              </div>
+            <div class="project-card__body">
+              <span class="project-card__tag">Personal &middot; In progress</span>
+              <h3 class="project-card__title">Stream Deck</h3>
+              <p class="project-card__text">
+                A custom macro keypad designed from scratch, from the circuit board in Altium to the app that assigns its buttons.
+              </p>
+              <span class="project-card__more">Read more &rarr;</span>
             </div>
-          </div>
+          </a>
           <!-- ===== END project: Stream Deck ===== -->
         </div>
       </div>
     </section>
-    <!-- /END Projects Section -->
 
-    <!-- **** Footer Section **** -->
-    <footer class="footer navbar-static-bottom">
-      <div class="container">
-        <a rel="noreferrer" href="#top" class="back-to-top">
-          <i class="fa fa-angle-up fa-2x" aria-hidden="true"></i>
-        </a>
-        <p class="footer__text">
+    <!-- **** About **** -->
+    <section id="about" class="section">
+      <div class="section__inner about">
+        <h2 class="section-title">About me</h2>
+        <div class="about__text">
+          <p>
+            I&rsquo;m a Mechanical Engineering student at Georgia Tech, and I&rsquo;m
+            happiest when an idea leaves the screen and turns into a real
+            part. I started out drafting lighting fixtures in CAD, found my
+            way to Formula SAE, and have spent most of my time since in the
+            machine shop building race cars.
+          </p>
+          <p>
+            What I enjoy most is the messy middle of engineering: figuring
+            out why a design is hard to build, chasing down a vibration
+            nobody can explain, and teaching teammates how to make the parts
+            they design. I&rsquo;m always looking for problems where design and
+            manufacturing meet.
+          </p>
+          <h3>Tools I use</h3>
+          <ul class="skill-list">
+            <li>SolidWorks (CSWP)</li>
+            <li>CATIA V6</li>
+            <li>Autodesk Inventor</li>
+            <li>Solid Edge</li>
+            <li>AutoCAD &amp; Revit</li>
+            <li>GD&amp;T</li>
+            <li>CNC &amp; CAM</li>
+            <li>Waterjet</li>
+            <li>Manual mill &amp; lathe</li>
+            <li>TIG welding &amp; fixturing</li>
+            <li>C/C++ (Arduino, Teensy)</li>
+            <li>Altium</li>
+            <li>Data logging &amp; vibration testing</li>
+            <li>Teamcenter</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- **** Footer **** -->
+    <footer class="site-footer">
+      <div class="section__inner">
+        <a class="site-footer__resume" href="assets/resume.pdf" target="_blank" rel="noreferrer">View my resume</a>
+        <p>
           &copy; 2026 Cameron Potter &middot; Built with
-          <a rel="noreferrer" href="https://github.com/cobiwave/simplefolio" target="_blank"
-            >Simplefolio</a
-          >
+          <a rel="noreferrer" href="https://github.com/cobiwave/simplefolio" target="_blank">Simplefolio</a>
         </p>
       </div>
     </footer>
-    <!-- /END Footer Section -->
 
     <script defer type="module" src="index.js"></script>
   </body>
