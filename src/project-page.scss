@@ -150,3 +150,28 @@
     border-top: 1px solid $light-grey;
   }
 }
+
+// Two photos side by side, each with a caption underneath.
+.project-page__gallery--two {
+  grid-template-columns: repeat(2, 1fr);
+  margin: 3.2rem 0 1.6rem;
+
+  @include respond(phone) {
+    grid-template-columns: 1fr;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  figcaption {
+    font-size: 1.4rem;
+    color: lighten($dark-blue-text, 30%);
+    margin-top: 0.8rem;
+  }
+}
