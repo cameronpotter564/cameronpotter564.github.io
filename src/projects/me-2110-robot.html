@@ -16,6 +16,18 @@
     <link rel="stylesheet" href="../project-page.scss" />
   </head>
   <body>
+    <nav class="site-nav">
+      <div class="site-nav__inner">
+        <a class="site-nav__name" href="../index.html">Cameron Potter</a>
+        <div class="site-nav__links">
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#about">About</a>
+          <a href="../assets/resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+        </div>
+      </div>
+    </nav>
+
     <main class="project-page">
       <a class="project-page__back" href="../index.html#projects">&larr; All projects</a>
 
@@ -66,9 +78,42 @@
       </div>
       -->
 
-      <div class="project-page__footer">
-        <a class="project-page__back" href="../index.html#projects">&larr; Back to all projects</a>
-      </div>
     </main>
+
+    <section class="section section--tinted">
+      <div class="section__inner">
+        <h2 class="section-title">Other projects</h2>
+        <div class="project-grid project-grid--three">
+          <a class="project-card" href="trj.html">
+            <div class="project-card__image"><img src="../assets/projects/trj-card.jpg" alt="Torsional Rigidity Jig" /></div>
+            <div class="project-card__body">
+              <span class="project-card__tag">Student Team</span>
+              <h3 class="project-card__title">Torsional Rigidity Jig</h3>
+            </div>
+          </a>
+          <a class="project-card" href="heatcraft-data-logger.html">
+            <div class="project-card__image"><img src="../assets/projects/heatcraft-data-logger-card.jpg" alt="Controller Data Logger" /></div>
+            <div class="project-card__body">
+              <span class="project-card__tag">Internship</span>
+              <h3 class="project-card__title">Controller Data Logger</h3>
+            </div>
+          </a>
+          <a class="project-card" href="stream-deck.html">
+            <div class="project-card__image"><img src="../assets/projects/stream-deck-card.jpg" alt="Stream Deck" /></div>
+            <div class="project-card__body">
+              <span class="project-card__tag">Personal</span>
+              <h3 class="project-card__title">Stream Deck</h3>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="section__inner">
+        <a class="site-footer__resume" href="../assets/resume.pdf" target="_blank" rel="noreferrer">View my resume</a>
+        <p>&copy; 2026 Cameron Potter</p>
+      </div>
+    </footer>
   </body>
 </html>
