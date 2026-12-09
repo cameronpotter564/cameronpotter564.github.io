@@ -175,3 +175,10 @@
     margin-top: 0.8rem;
   }
 }
+
+// A cover photo with a caption underneath it.
+.project-page__figure {
+  margin: 0 0 5.6rem;
+  .project-page__cover { margin-bottom: 1.2rem; }
+  figcaption { font-size: 1.4rem; color: lighten($dark-blue-text, 30%); }
+}
