@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!--
+  HOW TO EDIT THIS PAGE
+  - Change any text between the tags below. Keep the tags themselves.
+  - Each numbered box of the infographic is one <section class="panel">.
+  - The sliders are run by src/scripts/curiosities/insulation.js. They find
+    things on this page by id="...", so leave the ids alone.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" type="image/png" href="../assets/favicon.png" />
+    <title>How does insulation resist heat? | Cameron Potter</title>
+    <meta name="description" content="An interactive infographic on how insulation works and what R-value really means." />
+    <link rel="stylesheet" href="../curiosity-page.scss" />
+  </head>
+  <body>
+    <nav class="site-nav">
+      <div class="site-nav__inner">
+        <a class="site-nav__name" href="../index.html">Cameron Potter</a>
+        <div class="site-nav__links">
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#curiosities">Curiosities</a>
+          <a href="../assets/resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="project-page">
+      <a class="project-page__back" href="../index.html#curiosities">&larr; All curiosities</a>
+
+      <div class="project-page__tags"><span>Heat transfer</span></div>
+      <h1>How does insulation resist heat?</h1>
+      <p class="project-page__summary"><strong>Short answer:</strong> most insulation is really a way to hold air still. Still air is terrible at carrying heat, and the fluff or foam is there to keep it from moving.</p>
+
+      <section class="panel">
+        <h2><span>1</span>Heat has three ways through</h2>
+        <div class="compare compare--three">
+          <figure>
+            <svg class="drawing" viewBox="0 0 220 120" role="img" aria-label="Row of particles passing heat along"><circle class="hot" cx="25" cy="30" r="11" /><circle class="hot" cx="59" cy="30" r="11" /><circle class="solid" cx="93" cy="30" r="11" /><circle class="solid" cx="127" cy="30" r="11" /><circle class="solid" cx="161" cy="30" r="11" /><circle class="solid" cx="195" cy="30" r="11" /><circle class="hot" cx="25" cy="60" r="11" /><circle class="hot" cx="59" cy="60" r="11" /><circle class="solid" cx="93" cy="60" r="11" /><circle class="solid" cx="127" cy="60" r="11" /><circle class="solid" cx="161" cy="60" r="11" /><circle class="solid" cx="195" cy="60" r="11" /><circle class="hot" cx="25" cy="90" r="11" /><circle class="hot" cx="59" cy="90" r="11" /><circle class="solid" cx="93" cy="90" r="11" /><circle class="solid" cx="127" cy="90" r="11" /><circle class="solid" cx="161" cy="90" r="11" /><circle class="solid" cx="195" cy="90" r="11" /></svg>
+            <figcaption><strong>Conduction.</strong> Hot particles bump their neighbors. Air&rsquo;s are far apart, so it passes heat along slowly.</figcaption>
+          </figure>
+          <figure>
+            <svg class="drawing" viewBox="0 0 220 120" role="img" aria-label="Loop of warm air rising and cool air sinking"><path class="red" d="M60 100V30Q60 18 72 18H110" /><path class="teal" d="M160 20V90Q160 102 148 102H100" /><path class="red" d="M102 10l9 8l-9 8" /><path class="teal" d="M108 94l-9 8l9 8" /></svg>
+            <figcaption><strong>Convection.</strong> Warm air rises, cool air sinks, and the loop carries heat across. Trapping air in tiny pockets stops the loop.</figcaption>
+          </figure>
+          <figure>
+            <svg class="drawing" viewBox="0 0 220 120" role="img" aria-label="Infrared waves crossing from a warm wall to a cool one"><rect class="hot" x="10" y="15" width="24" height="90" /><polyline class="red" points="46,36.1 49,33.2 52,30.9 55,30.0 58,30.9 61,33.2 64,36.2 67,38.7 70,40.0 73,39.5 76,37.4 79,34.5 82,31.8 85,30.2 88,30.3 91,32.0 94,34.8 97,37.6 100,39.6 103,39.9 106,38.6 109,35.9 112,33.0 115,30.8 118,30.0 121,31.0 124,33.4 127,36.3 130,38.8 133,40.0 136,39.4 139,37.3 142,34.4 145,31.7 148,30.1 151,30.3 154,32.1 157,34.9 160,37.8 163,39.6 166,39.9 169,38.4 172,35.8 175,32.9" /><polyline class="red" points="46,61.1 49,58.2 52,55.9 55,55.0 58,55.9 61,58.2 64,61.2 67,63.7 70,65.0 73,64.5 76,62.4 79,59.5 82,56.8 85,55.2 88,55.3 91,57.0 94,59.8 97,62.6 100,64.6 103,64.9 106,63.6 109,60.9 112,58.0 115,55.8 118,55.0 121,56.0 124,58.4 127,61.3 130,63.8 133,65.0 136,64.4 139,62.3 142,59.4 145,56.7 148,55.1 151,55.3 154,57.1 157,59.9 160,62.8 163,64.6 166,64.9 169,63.4 172,60.8 175,57.9" /><polyline class="red" points="46,86.1 49,83.2 52,80.9 55,80.0 58,80.9 61,83.2 64,86.2 67,88.7 70,90.0 73,89.5 76,87.4 79,84.5 82,81.8 85,80.2 88,80.3 91,82.0 94,84.8 97,87.6 100,89.6 103,89.9 106,88.6 109,85.9 112,83.0 115,80.8 118,80.0 121,81.0 124,83.4 127,86.3 130,88.8 133,90.0 136,89.4 139,87.3 142,84.4 145,81.7 148,80.1 151,80.3 154,82.1 157,84.9 160,87.8 163,89.6 166,89.9 169,88.4 172,85.8 175,82.9" /><rect class="solid" x="186" y="15" width="24" height="90" /></svg>
+            <figcaption><strong>Radiation.</strong> Warm surfaces glow with invisible infrared. Fibers get in the way, and shiny foil reflects it.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2><span>2</span>R-value: how hard it is to get through</h2>
+        <p>R-value measures resistance to heat flow. Twice the R means half the heat gets through. Here&rsquo;s the R-value of one inch of each material:</p>
+        <div class="bar-list">
+          <span>Concrete</span><span><i class="bar" style="width: 0.5%"></i>0.08</span>
+          <span>Glass</span><span><i class="bar" style="width: 0.9%"></i>0.14</span>
+          <span>Brick</span><span><i class="bar" style="width: 1.3%"></i>0.2</span>
+          <span>Softwood</span><span><i class="bar" style="width: 9.3%"></i>1.41</span>
+          <span>Fiberglass batt</span><span><i class="bar" style="width: 21.1%"></i>3.2</span>
+          <span>Polyiso foam</span><span><i class="bar" style="width: 38.3%"></i>5.8</span>
+          <span>Silica aerogel</span><span><i class="bar" style="width: 68.0%"></i>10.3</span>
+        </div>
+        <p class="formula">R = thickness &divide; conductivity</p>
+        <p class="panel__note">Typical values in US units (ft&sup2;&middot;&deg;F&middot;h/BTU). They vary by product. To stack layers, add their R-values.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>3</span>Every inch helps less than the last</h2>
+        <p>This is the heat escaping through 100 square feet when it&rsquo;s 40&nbsp;&deg;F colder outside:</p>
+        <div class="controls">
+          <label>Fiberglass <output id="inches-value"></output><input id="inches" type="range" min="1" max="16" step="1" value="4" /></label>
+        </div>
+        <div class="stats stats--three" aria-live="polite">
+          <div><strong id="r-total"></strong>total R-value</div>
+          <div><strong id="loss"></strong>of heat escaping</div>
+          <div><strong id="next-inch"></strong>saved by one more inch</div>
+        </div>
+        <svg class="chart" viewBox="0 0 480 332" role="img" aria-label="Heat loss falls steeply over the first few inches of insulation, then flattens out"><line class="grid" x1="52" x2="468" y1="280" y2="280" /><text class="tick" x="44" y="285" text-anchor="end">0</text><line class="grid" x1="52" x2="468" y1="215" y2="215" /><text class="tick" x="44" y="220" text-anchor="end">100</text><line class="grid" x1="52" x2="468" y1="150" y2="150" /><text class="tick" x="44" y="155" text-anchor="end">200</text><line class="grid" x1="52" x2="468" y1="85" y2="85" /><text class="tick" x="44" y="90" text-anchor="end">300</text><line class="grid" x1="52" x2="468" y1="20" y2="20" /><text class="tick" x="44" y="25" text-anchor="end">400</text><text class="tick" x="52" y="300" text-anchor="middle">1</text><text class="tick" x="135" y="300" text-anchor="middle">4</text><text class="tick" x="246" y="300" text-anchor="middle">8</text><text class="tick" x="357" y="300" text-anchor="middle">12</text><text class="tick" x="468" y="300" text-anchor="middle">16</text><polyline id="loss-line" class="steel" /><circle id="loss-dot" class="dot" r="8" /><text class="tick" x="260" y="324" text-anchor="middle">Inches of fiberglass</text></svg>
+        <p class="panel__note">Calculated at R-3.2 per inch, counting the insulation alone. The left axis is watts. Real walls also lose heat through studs, windows and air leaks.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>4</span>Heat finds the shortcut</h2>
+        <p>Heat doesn&rsquo;t have to go through the insulation. It can go around it, through the studs. This is called <strong>thermal bridging</strong>.</p>
+        <div class="stats">
+          <div><strong>R-11</strong>3.5 inches of fiberglass on its own</div>
+          <div><strong>R-9</strong>the same wall when 20% of it is wood studs</div>
+        </div>
+        <p style="margin-top: 1.6rem">Metal studs are much worse. They can cut a wall to as little as half of its insulation&rsquo;s rating.</p>
+        <p class="panel__note">The R-9 is calculated from the two materials side by side, ignoring drywall and siding.</p>
+      </section>
+
+      <section class="panel panel--takeaway">
+        <h2><span>5</span>So what do you do about it?</h2>
+        <ul>
+          <li><strong>Don&rsquo;t squish it.</strong> Compressed insulation loses total R-value, because you&rsquo;re pushing out the air that does the work.</li>
+          <li><strong>Seal leaks.</strong> Insulation needs still air, and a draft carries heat right past it.</li>
+          <li><strong>Cover the studs.</strong> An unbroken layer of foam board blocks the shortcut.</li>
+          <li><strong>Fix the thinnest spot first.</strong> The first few inches save the most.</li>
+        </ul>
+        <p class="panel__note">Some insulation goes further than still air. Certain foams hold gases that conduct even less, and vacuum panels take out nearly all the gas.</p>
+      </section>
+
+      <div class="sources">
+        <h2>Sources</h2>
+        <ul>
+          <li><a href="https://www.ornl.gov/sites/default/files/Insulation-FactSheet-2008.pdf">Insulation Fact Sheet</a> (Oak Ridge National Laboratory)</li>
+          <li><a href="https://en.wikipedia.org/wiki/R-value_(insulation)">R-value (insulation)</a> (Wikipedia)</li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section__inner">
+        <a class="site-footer__resume" href="../assets/resume.pdf" target="_blank" rel="noreferrer">View my resume</a>
+        <p>&copy; 2026 Cameron Potter</p>
+      </div>
+    </footer>
+    <script type="module" src="../scripts/curiosities/insulation.js"></script>
+  </body>
+</html>

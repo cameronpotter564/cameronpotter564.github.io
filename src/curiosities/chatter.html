@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!--
+  HOW TO EDIT THIS PAGE
+  - Change any text between the tags below. Keep the tags themselves.
+  - Each numbered box of the infographic is one <section class="panel">.
+  - The sliders are run by src/scripts/curiosities/chatter.js. They find
+    things on this page by id="...", so leave the ids alone.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" type="image/png" href="../assets/favicon.png" />
+    <title>What causes chatter, and what is a stability lobe diagram? | Cameron Potter</title>
+    <meta name="description" content="An interactive infographic on why machining chatter happens and how a stability lobe diagram helps avoid it." />
+    <link rel="stylesheet" href="../curiosity-page.scss" />
+  </head>
+  <body>
+    <nav class="site-nav">
+      <div class="site-nav__inner">
+        <a class="site-nav__name" href="../index.html">Cameron Potter</a>
+        <div class="site-nav__links">
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#curiosities">Curiosities</a>
+          <a href="../assets/resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="project-page">
+      <a class="project-page__back" href="../index.html#curiosities">&larr; All curiosities</a>
+
+      <div class="project-page__tags"><span>Machining</span></div>
+      <h1>What causes chatter, and what is a stability lobe diagram?</h1>
+      <p class="project-page__summary"><strong>Short answer:</strong> chatter is a vibration that feeds itself. Each tooth cuts the wavy surface left by the tooth before it. The lobe diagram maps which speeds and depths let that vibration grow.</p>
+
+      <section class="panel">
+        <h2><span>1</span>Every tooth cuts the last tooth&rsquo;s mistakes</h2>
+        <ol class="steps">
+          <li>Something bumps the tool, and it rings at its <strong>natural frequency</strong>, like a tuning fork.</li>
+          <li>The ringing tool leaves a slightly wavy surface.</li>
+          <li>The next tooth cuts into those waves, so its chip goes thick, thin, thick, thin.</li>
+          <li>A changing chip means a changing force, which pushes the tool again. If each push is bigger than the last, that&rsquo;s chatter.</li>
+        </ol>
+        <p>This is called <strong>regenerative chatter</strong>. It&rsquo;s different from the normal hum of teeth hitting metal, which doesn&rsquo;t grow.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>2</span>It comes down to timing</h2>
+        <p>The chip is the space between the old wavy surface and the new one. What matters is whether the two waves line up.</p>
+        <div class="compare">
+          <figure>
+            <svg class="drawing" viewBox="0 0 220 120" role="img" aria-label="Two waves lined up, with an even gap between them"><polyline class="soft" points="10,45.3 14,46.9 18,48.1 22,48.8 26,49.0 30,48.6 34,47.7 38,46.2 42,44.4 46,42.4 50,40.1 54,37.9 58,35.8 62,34.0 66,32.5 70,31.5 74,31.0 78,31.1 82,31.8 86,32.9 90,34.5 94,36.4 98,38.6 102,40.8 106,43.0 110,45.0 114,46.7 118,48.0 122,48.8 126,49.0 130,48.7 134,47.8 138,46.5 142,44.7 146,42.7 150,40.4 154,38.2 158,36.1 162,34.2 166,32.7 170,31.6 174,31.1 178,31.1 182,31.6 186,32.7 190,34.3 194,36.2 198,38.3 202,40.5 206,42.7 210,44.8" /><polyline class="teal" points="10,85.3 14,86.9 18,88.1 22,88.8 26,89.0 30,88.6 34,87.7 38,86.2 42,84.4 46,82.4 50,80.1 54,77.9 58,75.8 62,74.0 66,72.5 70,71.5 74,71.0 78,71.1 82,71.8 86,72.9 90,74.5 94,76.4 98,78.6 102,80.8 106,83.0 110,85.0 114,86.7 118,88.0 122,88.8 126,89.0 130,88.7 134,87.8 138,86.5 142,84.7 146,82.7 150,80.4 154,78.2 158,76.1 162,74.2 166,72.7 170,71.6 174,71.1 178,71.1 182,71.6 186,72.7 190,74.3 194,76.2 198,78.3 202,80.5 206,82.7 210,84.8" /></svg>
+            <figcaption><strong>In step.</strong> The chip stays the same thickness all the way along. The force is steady, and the vibration dies out.</figcaption>
+          </figure>
+          <figure>
+            <svg class="drawing" viewBox="0 0 220 120" role="img" aria-label="Two waves out of step, with an uneven gap between them"><polyline class="soft" points="10,45.3 14,46.9 18,48.1 22,48.8 26,49.0 30,48.6 34,47.7 38,46.2 42,44.4 46,42.4 50,40.1 54,37.9 58,35.8 62,34.0 66,32.5 70,31.5 74,31.0 78,31.1 82,31.8 86,32.9 90,34.5 94,36.4 98,38.6 102,40.8 106,43.0 110,45.0 114,46.7 118,48.0 122,48.8 126,49.0 130,48.7 134,47.8 138,46.5 142,44.7 146,42.7 150,40.4 154,38.2 158,36.1 162,34.2 166,32.7 170,31.6 174,31.1 178,31.1 182,31.6 186,32.7 190,34.3 194,36.2 198,38.3 202,40.5 206,42.7 210,44.8" /><polyline class="red" points="10,72.7 14,74.2 18,76.1 22,78.2 26,80.5 30,82.7 34,84.7 38,86.5 42,87.8 46,88.7 50,89.0 54,88.8 58,88.0 62,86.7 66,85.0 70,83.0 74,80.8 78,78.5 82,76.4 86,74.5 90,72.9 94,71.7 98,71.1 102,71.0 106,71.5 110,72.5 114,74.0 118,75.9 122,78.0 126,80.2 130,82.4 134,84.5 138,86.3 142,87.7 146,88.6 150,89.0 154,88.8 158,88.1 162,86.9 166,85.2 170,83.3 174,81.1 178,78.8 182,76.7 186,74.7 190,73.1 194,71.9 198,71.2 202,71.0 206,71.4 210,72.4" /></svg>
+            <figcaption><strong>Out of step.</strong> The chip keeps changing thickness. The changing force pumps energy into the tool.</figcaption>
+          </figure>
+        </div>
+        <p class="panel__note">Dashed: surface left by the previous tooth. Solid: the cut being made now.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>3</span>The lobe diagram: try it</h2>
+        <p>Spindle speed sets that timing. Move the sliders to see where a cut is safe:</p>
+        <div class="controls">
+          <label>Spindle speed <output id="speed-value"></output><input id="speed" type="range" min="5000" max="33000" step="250" value="20000" /></label>
+          <label>Depth of cut <output id="depth-value"></output><input id="depth" type="range" min="0.2" max="6" step="0.1" value="3" /></label>
+        </div>
+        <p id="verdict" class="status" aria-live="polite"></p>
+        <svg class="chart" viewBox="0 0 480 332" role="img" aria-label="Stability lobe diagram: spindle speed across, depth of cut up. Tall stable pockets sit between chatter zones, and they get wider at higher speeds."><line class="grid" x1="52" x2="468" y1="280" y2="280" /><text class="tick" x="44" y="285" text-anchor="end">0</text><line class="grid" x1="52" x2="468" y1="237" y2="237" /><text class="tick" x="44" y="242" text-anchor="end">1</text><line class="grid" x1="52" x2="468" y1="193" y2="193" /><text class="tick" x="44" y="198" text-anchor="end">2</text><line class="grid" x1="52" x2="468" y1="150" y2="150" /><text class="tick" x="44" y="155" text-anchor="end">3</text><line class="grid" x1="52" x2="468" y1="107" y2="107" /><text class="tick" x="44" y="112" text-anchor="end">4</text><line class="grid" x1="52" x2="468" y1="63" y2="63" /><text class="tick" x="44" y="68" text-anchor="end">5</text><line class="grid" x1="52" x2="468" y1="20" y2="20" /><text class="tick" x="44" y="25" text-anchor="end">6</text><polygon id="lobe-area" class="area bad-zone" /><polyline id="lobe-line" class="steel" /><text class="tick" x="66" y="300" text-anchor="middle">5K</text><text class="tick" x="135" y="300" text-anchor="middle">10K</text><text class="tick" x="205" y="300" text-anchor="middle">15K</text><text class="tick" x="274" y="300" text-anchor="middle">20K</text><text class="tick" x="343" y="300" text-anchor="middle">25K</text><text class="tick" x="413" y="300" text-anchor="middle">30K</text><text class="label" x="267" y="60" text-anchor="middle">Chatter</text><text class="label" x="330" y="262" text-anchor="middle">Stable</text><circle id="dot" class="dot" r="8" /><text class="tick" x="260" y="324" text-anchor="middle">Spindle speed (rpm)</text></svg>
+        <p>How the tool moves after one small bump at those settings:</p>
+        <svg class="chart" viewBox="0 0 480 100" role="img" aria-label="Tool vibration over time"><line class="axis" x1="0" x2="480" y1="50" y2="50" /><polyline id="trace" class="steel" /></svg>
+        <p class="panel__note">Calculated for an example tool: 3 teeth, a 1,500 Hz natural frequency, and freedom to bounce in one direction only. The height shows depth compared with the deepest cut that&rsquo;s safe at any speed. In the motion plot, growth is cut off at a set height. A real tool needs its own measurements.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>4</span>Where the sweet spots are</h2>
+        <p>The tall pockets appear where the teeth hit in step with the tool&rsquo;s natural frequency:</p>
+        <p class="formula">rpm = 60 &times; natural frequency &divide; (teeth &times; 1, 2, 3&hellip;)</p>
+        <p>For the example tool that&rsquo;s 30,000, then 15,000, then 10,000 rpm. The first pocket is the biggest, and they shrink as you slow down.</p>
+      </section>
+
+      <section class="panel panel--takeaway">
+        <h2><span>5</span>So what do you do about it?</h2>
+        <ul>
+          <li><strong>Change the speed, not just the depth.</strong> Going <em>faster</em> is often the fix, because it can move you into a pocket.</li>
+          <li><strong>Take a shallower cut.</strong> Below the bottom of the lobes, every speed is stable.</li>
+          <li><strong>Stiffen the setup.</strong> A shorter tool and a sturdier holder raise the whole diagram.</li>
+          <li><strong>Slowing way down can work too.</strong> The tool rubs enough to damp the vibration, but you give up cutting rate.</li>
+        </ul>
+        <p class="panel__note">To draw the diagram for a real machine, shops tap the tool with a small instrumented hammer and measure how it rings.</p>
+      </section>
+
+      <div class="sources">
+        <h2>Sources</h2>
+        <ul>
+          <li><a href="https://www.mm.bme.hu/~stepan/mm/journal2008/altintas_stepan_merdol_dombovari_CIRP.pdf">Chatter stability of milling in frequency and discrete time domain</a> (Altintas, Stepan, Merdol and Dombovari)</li>
+          <li><a href="https://moldmakingtechnology.com/articles/chatter-myths-pieces-of-the-puzzle-in-maximized-machining">Chatter myths: pieces of the puzzle in maximized machining</a> (MoldMaking Technology)</li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section__inner">
+        <a class="site-footer__resume" href="../assets/resume.pdf" target="_blank" rel="noreferrer">View my resume</a>
+        <p>&copy; 2026 Cameron Potter</p>
+      </div>
+    </footer>
+    <script type="module" src="../scripts/curiosities/chatter.js"></script>
+  </body>
+</html>

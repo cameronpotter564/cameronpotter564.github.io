@@ -32,6 +32,10 @@ $series-aluminum: #d9622b;
     }
   }
 
+  > p:last-child {
+    margin-bottom: 0;
+  }
+
   &--takeaway {
     background: rgba(2, 170, 176, 0.1);
   }
@@ -158,4 +162,161 @@ $series-aluminum: #d9622b;
   h2 { font-size: 1.8rem; margin-top: 0; }
   li, a { font-size: 1.4rem; }
   a { color: darken($primary-color, 10%) !important; text-decoration: underline; }
+}
+
+// ----- Interactive bits: sliders, readouts and verdicts -----
+.controls {
+  display: grid;
+  gap: 1.6rem;
+  margin: 1.6rem 0;
+  padding: 2rem;
+  background: $white-color;
+  border-radius: 0.8rem;
+
+  label {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+
+    output { float: right; font-weight: 400; }
+  }
+
+  input[type="range"],
+  select {
+    display: block;
+    width: 100%;
+    margin-top: 0.8rem;
+    accent-color: $primary-color;
+  }
+
+  input[type="checkbox"] {
+    width: 2rem;
+    height: 2rem;
+    margin-right: 0.8rem;
+    vertical-align: middle;
+    accent-color: $primary-color;
+  }
+
+  select { font-size: 1.5rem; padding: 0.8rem; }
+}
+
+.status {
+  font-size: 1.6rem;
+  font-weight: 700;
+  padding: 1.2rem 1.6rem;
+  border-radius: 0.8rem;
+  background: rgba(2, 170, 176, 0.14);
+
+  &--bad { background: rgba(192, 57, 43, 0.12); }
+}
+
+.stats--three { grid-template-columns: repeat(3, 1fr);
+  @include respond(phone) { grid-template-columns: 1fr; }
+}
+
+.meter {
+  height: 1.2rem;
+  margin: 1.6rem 0;
+  border-radius: 1rem;
+  background: rgba(2, 170, 176, 0.18);
+  overflow: hidden;
+
+  div { height: 100%; background: $primary-color; }
+  .bad { background: #c0392b; }
+}
+
+.chart {
+  .area { fill: rgba(2, 170, 176, 0.12); stroke: none; }
+  .bad { stroke: #c0392b; }
+  .bad-zone { fill: rgba(192, 57, 43, 0.1); }
+  .axis { stroke: #aab1bd; stroke-width: 1; }
+  .dot { fill: $dark-blue-text; stroke: $white-color; stroke-width: 2; }
+}
+
+// ----- Small line drawings -----
+.drawing {
+  .solid { fill: #c9ced8; }
+  .hot { fill: #e98b5f; }
+  .weld { fill: #c0392b; }
+  .line { fill: none; stroke: $dark-blue-text; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .soft { fill: none; stroke: #aab1bd; stroke-width: 2; stroke-dasharray: 5 4; }
+  .teal { fill: none; stroke: $primary-color; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .red { fill: none; stroke: #c0392b; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  text { font-size: 13px; font-family: "Montserrat", sans-serif; fill: $dark-blue-text; }
+}
+
+.compare--three { grid-template-columns: repeat(3, 1fr);
+  @include respond(phone) { grid-template-columns: 1fr; }
+}
+
+.compare figure { min-width: 0; }
+
+// ----- Numbered steps and plain label/value rows -----
+.steps {
+  counter-reset: step;
+  list-style: none;
+  padding: 0 !important;
+
+  li {
+    counter-increment: step;
+    padding: 1.2rem 1.6rem 1.2rem 5.2rem;
+    position: relative;
+    background: $white-color;
+    border-radius: 0.8rem;
+
+    &::before {
+      content: counter(step);
+      position: absolute;
+      left: 1.6rem;
+      font-weight: 700;
+      font-size: 2rem;
+      color: darken($primary-color, 8%);
+    }
+  }
+}
+
+.formula {
+  font-size: 1.8rem !important;
+  font-weight: 700;
+  text-align: center;
+  padding: 1.6rem;
+  background: $white-color;
+  border-radius: 0.8rem;
+}
+
+.bar-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 1rem 1.6rem;
+  align-items: center;
+  font-size: 1.5rem;
+  margin: 1.6rem 0;
+
+  .bar {
+    display: inline-block;
+    height: 1.6rem;
+    min-width: 2px;
+    margin-right: 0.8rem;
+    vertical-align: middle;
+    border-radius: 0 0.4rem 0.4rem 0;
+    background: $primary-color;
+  }
+}
+
+.sum {
+  font-size: 1.8rem;
+  line-height: 1.7;
+  margin: 0;
+  padding: 1.6rem 2rem;
+  background: $dark-blue-text;
+  color: $white-color;
+  border-radius: 0.8rem;
+}
+
+.words {
+  font-size: 1.8rem !important;
+  line-height: 2.4 !important;
+
+  span { padding: 0.4rem 0.6rem; border-radius: 0.4rem; }
+  .focus { outline: 2px solid $dark-blue-text; }
 }
