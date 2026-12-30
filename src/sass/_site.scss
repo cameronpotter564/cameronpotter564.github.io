@@ -68,7 +68,8 @@ body {
         font-size: 1.3rem;
       }
       a:nth-child(1),
-      a:nth-child(3) {
+      a:nth-child(3),
+      a:nth-child(4) {
         display: none; // only Projects and Resume on small phones
       }
     }
@@ -333,6 +334,28 @@ body {
     font-size: 1.5rem;
     font-weight: 700;
     color: $primary-color;
+  }
+}
+
+// ----- Curiosities (reuses the project cards, three per row) -----
+.section-intro {
+  font-size: 1.8rem;
+  line-height: 1.6;
+  color: $muted-text;
+  max-width: 64rem;
+  margin: -2rem 0 4rem;
+}
+
+.project-grid--curiosities {
+  grid-template-columns: repeat(3, 1fr);
+
+  @include respond(tab-port) {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card__title {
+    font-size: 1.8rem;
+    line-height: 1.4;
   }
 }
 

@@ -20,6 +20,7 @@ I study Mechanical Engineering at Georgia Tech and am Manufacturing Lead for HyT
 | --- | --- |
 | Home page text (intro, experience, project cards, about) | `src/index.html` |
 | One page per project | `src/projects/<project>.html` |
+| One infographic page per curiosity | `src/curiosities/<topic>.html` |
 | Photos and resume | `src/assets/` (project photos in `src/assets/projects/`) |
 | Colors and layout | `src/sass/_site.scss` and `src/project-page.scss` |
 
