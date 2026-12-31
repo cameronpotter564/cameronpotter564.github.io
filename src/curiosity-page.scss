@@ -348,3 +348,38 @@ $series-aluminum: #d9622b;
   .strong { font-weight: 700; }
   text { font-size: 15px; }
 }
+
+// ----- A quoted lyric with its credit -----
+.lyric {
+  margin: 0 0 2rem;
+  padding: 0.4rem 0 0.4rem 2rem;
+  border-left: 4px solid $primary-color;
+
+  blockquote { margin: 0 0 0.6rem; font-size: 2.1rem; font-weight: 700; line-height: 1.4; }
+  figcaption { font-size: 1.4rem; color: $muted-text; }
+
+  p + &, .compare + &, ul + & { margin-top: 2.4rem; }
+}
+
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  list-style: none;
+  padding: 0 !important;
+  margin: 0;
+
+  li { margin: 0; }
+  a {
+    display: inline-block;
+    font-size: 1.4rem;
+    font-weight: 700;
+    padding: 0.6rem 1.4rem;
+    border-radius: 10rem;
+    background: $white-color;
+    color: darken($primary-color, 10%) !important;
+  }
+}
+
+.panel h2 strong { scroll-margin-top: 10rem; }
+.sources .panel__note { font-size: 1.3rem; color: $muted-text; margin-top: 2rem; }
