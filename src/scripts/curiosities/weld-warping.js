@@ -28,3 +28,14 @@ onChange(["peak"], () => {
         ? "of pull left after cooling. The bar was squashed while hot, so now it’s too short."
         : "of pull left after cooling. That’s everything the steel can hold, so more heat can’t raise it.";
 });
+
+// Heat input: how much heat each millimeter of weld gets.
+onChange(["process", "amps", "volts", "travel"], () => {
+  const [efficiency, amps, volts, travel] = ["process", "amps", "volts", "travel"].map((id) => +$(id).value);
+  const watts = efficiency * amps * volts;
+  $("amps-value").textContent = `${amps} A`;
+  $("volts-value").textContent = `${volts} V`;
+  $("travel-value").textContent = `${travel} mm/s`;
+  $("arc").textContent = `${Math.round(watts).toLocaleString("en-US")} W`;
+  $("per-mm").textContent = `${Math.round(watts / travel).toLocaleString("en-US")} J`;
+});

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!--
+  The Curiosities page: one card per infographic, sorted into groups.
+  It isn't in the menu. The only link to it is in the home page footer.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" type="image/png" href="../assets/favicon.png" />
+    <title>Curiosities | Cameron Potter</title>
+    <meta name="description" content="Questions Cameron Potter has had, each worked out as a short infographic." />
+    <link rel="stylesheet" href="../curiosity-page.scss" />
+  </head>
+  <body>
+    <nav class="site-nav">
+      <div class="site-nav__inner">
+        <a class="site-nav__name" href="../index.html">Cameron Potter</a>
+        <div class="site-nav__links">
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#about">About</a>
+          <a href="../assets/resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="section section--tinted">
+      <div class="section__inner">
+        <h1 class="section-title">Curiosities</h1>
+        <p class="section-intro">
+          Questions I&rsquo;ve had and things I&rsquo;m curious about, each worked out as a short infographic.
+        </p>
+
+        <!-- To add one, copy a whole block from START to END into the group it fits, then change the text and links. -->
+        <h2 class="group-title">In the shop</h2>
+        <div class="project-grid project-grid--curiosities">
+          <!-- ===== START curiosity: chatter (full page: src/curiosities/chatter.html) ===== -->
+          <a class="project-card" href="chatter.html">
+            <div class="project-card__image">
+              <img src="../assets/curiosities/chatter-card.svg" alt="A curve with repeating dips" />
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__tag">Machining</span>
+              <h3 class="project-card__title">What causes chatter, and what is a stability lobe diagram?</h3>
+              <span class="project-card__more">See the infographic &rarr;</span>
+            </div>
+          </a>
+          <!-- ===== END curiosity: chatter ===== -->
+
+          <!-- ===== START curiosity: weld-warping (full page: src/curiosities/weld-warping.html) ===== -->
+          <a class="project-card" href="weld-warping.html">
+            <div class="project-card__image">
+              <img src="../assets/curiosities/weld-warping-card.svg" alt="Two plates pulled upward by a weld" />
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__tag">Welding</span>
+              <h3 class="project-card__title">Why does welding warp metal?</h3>
+              <span class="project-card__more">See the infographic &rarr;</span>
+            </div>
+          </a>
+          <!-- ===== END curiosity: weld-warping ===== -->
+
+          <!-- ===== START curiosity: Aluminum fatigue (full page: src/curiosities/aluminum-fatigue.html) ===== -->
+          <a class="project-card" href="aluminum-fatigue.html">
+            <div class="project-card__image">
+              <img src="../assets/curiosities/aluminum-fatigue-card.svg" alt="Two fatigue curves: one levels off, the other keeps dropping" />
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__tag">Materials</span>
+              <h3 class="project-card__title">Why does aluminum eventually crack when steel can last forever?</h3>
+              <span class="project-card__more">See the infographic &rarr;</span>
+            </div>
+          </a>
+          <!-- ===== END curiosity: Aluminum fatigue ===== -->
+        </div>
+
+        <h2 class="group-title">How things work</h2>
+        <div class="project-grid project-grid--curiosities">
+          <!-- ===== START curiosity: how-ai-works (full page: src/curiosities/how-ai-works.html) ===== -->
+          <a class="project-card" href="how-ai-works.html">
+            <div class="project-card__image">
+              <img src="../assets/curiosities/how-ai-works-card.svg" alt="Dots joined by lines, like a neural network" />
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__tag">Computing</span>
+              <h3 class="project-card__title">How does AI actually work, from transistors to chatbots?</h3>
+              <span class="project-card__more">See the infographic &rarr;</span>
+            </div>
+          </a>
+          <!-- ===== END curiosity: how-ai-works ===== -->
+
+          <!-- ===== START curiosity: insulation (full page: src/curiosities/insulation.html) ===== -->
+          <a class="project-card" href="insulation.html">
+            <div class="project-card__image">
+              <img src="../assets/curiosities/insulation-card.svg" alt="Heat slowed down by insulation" />
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__tag">Heat transfer</span>
+              <h3 class="project-card__title">How does insulation resist heat?</h3>
+              <span class="project-card__more">See the infographic &rarr;</span>
+            </div>
+          </a>
+          <!-- ===== END curiosity: insulation ===== -->
+
+          <!-- ===== START curiosity: deformable-bodies (full page: src/curiosities/deformable-bodies.html) ===== -->
+          <a class="project-card" href="deformable-bodies.html">
+            <div class="project-card__image">
+              <img src="../assets/curiosities/deformable-bodies-card.svg" alt="A beam sagging under a load" />
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__tag">Mechanics</span>
+              <h3 class="project-card__title">What are deformable bodies, and why do they matter?</h3>
+              <span class="project-card__more">See the infographic &rarr;</span>
+            </div>
+          </a>
+          <!-- ===== END curiosity: deformable-bodies ===== -->
+        </div>
+
+        <h2 class="group-title">Outside engineering</h2>
+        <div class="project-grid project-grid--curiosities">
+          <!-- ===== START curiosity: gas-stations (full page: src/curiosities/gas-stations.html) ===== -->
+          <a class="project-card" href="gas-stations.html">
+            <div class="project-card__image">
+              <img src="../assets/curiosities/gas-stations-card.svg" alt="A gas pump" />
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__tag">Economics</span>
+              <h3 class="project-card__title">How does a gas station decide what to charge?</h3>
+              <span class="project-card__more">See the infographic &rarr;</span>
+            </div>
+          </a>
+          <!-- ===== END curiosity: gas-stations ===== -->
+
+          <!-- ===== START curiosity: twenty-one-pilots (full page: src/curiosities/twenty-one-pilots.html) ===== -->
+          <a class="project-card" href="twenty-one-pilots.html">
+            <div class="project-card__image">
+              <img src="../assets/curiosities/twenty-one-pilots-card.svg" alt="A trail inside a loop" />
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__tag">Music</span>
+              <h3 class="project-card__title">What happens if you read Twenty One Pilots like poetry?</h3>
+              <span class="project-card__more">See the infographic &rarr;</span>
+            </div>
+          </a>
+          <!-- ===== END curiosity: twenty-one-pilots ===== -->
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section__inner">
+        <a class="site-footer__resume" href="../assets/resume.pdf" target="_blank" rel="noreferrer">View my resume</a>
+        <p>&copy; 2026 Cameron Potter</p>
+      </div>
+    </footer>
+  </body>
+</html>

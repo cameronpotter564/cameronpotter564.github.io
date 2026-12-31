@@ -23,14 +23,13 @@
           <a href="../index.html#experience">Experience</a>
           <a href="../index.html#projects">Projects</a>
           <a href="../index.html#about">About</a>
-          <a href="../index.html#curiosities">Curiosities</a>
           <a href="../assets/resume.pdf" target="_blank" rel="noreferrer">Resume</a>
         </div>
       </div>
     </nav>
 
     <main class="project-page">
-      <a class="project-page__back" href="../index.html#curiosities">&larr; All curiosities</a>
+      <a class="project-page__back" href="index.html">&larr; All curiosities</a>
 
       <div class="project-page__tags"><span>Mechanics</span></div>
       <h1>What are deformable bodies, and why do they matter?</h1>
@@ -43,8 +42,35 @@
           <div><strong>Strain</strong>How much it stretched, for its length. Stretch &divide; original length, with no units.</div>
         </div>
         <p style="margin-top: 1.6rem">Dividing by size is the trick. It lets you test one small sample and predict a part of any shape.</p>
+        <div class="equation">
+          <p class="formula">&sigma; = <i>F</i> &divide; <i>A</i></p>
+          <p><strong>In words:</strong> spread the same force over more metal, and each bit of metal feels it less.</p>
+          <dl>
+            <div><dt>&sigma;</dt><dd><strong>Stress</strong>, in MPa. The symbol is the Greek letter sigma.</dd></div>
+            <div><dt><i>F</i></dt><dd><strong>Force</strong> pulling on the part, in newtons (N).</dd></div>
+            <div><dt><i>A</i></dt><dd><strong>Area</strong> of the cut face, in mm&sup2;. Picture sawing straight through the part and measuring the end.</dd></div>
+          </dl>
+        </div>
+        <div class="equation">
+          <p class="formula">&epsilon; = &Delta;<i>L</i> &divide; <i>L</i></p>
+          <p><strong>In words:</strong> how much it stretched, as a fraction of how long it was.</p>
+          <dl>
+            <div><dt>&epsilon;</dt><dd><strong>Strain.</strong> The Greek letter epsilon. It has no units, because it&rsquo;s a length divided by a length. 0.001 means it stretched 0.1%.</dd></div>
+            <div><dt>&Delta;<i>L</i></dt><dd><strong>Change in length</strong>, in mm. The triangle, delta, means &ldquo;change in&rdquo;.</dd></div>
+            <div><dt><i>L</i></dt><dd><strong>Original length</strong>, in mm.</dd></div>
+          </dl>
+        </div>
         <p>For small loads, metals act like springs: double the stress and you double the strain. The stiffness is called <strong>Young&rsquo;s modulus</strong>, E.</p>
-        <p class="formula">stress = E &times; strain</p>
+        <div class="equation">
+          <p class="formula">&sigma; = <i>E</i> &epsilon;</p>
+          <p><strong>In words:</strong> stress and strain rise together in a straight line. This is <strong>Hooke&rsquo;s law</strong>, the spring equation for a material.</p>
+          <dl>
+            <div><dt>&sigma;</dt><dd>Stress, in MPa.</dd></div>
+            <div><dt><i>E</i></dt><dd><strong>Young&rsquo;s modulus.</strong> How stiff the material is. Steel is about 200,000 MPa (200 GPa) and aluminum is about 69,000.</dd></div>
+            <div><dt>&epsilon;</dt><dd>Strain, with no units.</dd></div>
+          </dl>
+        </div>
+        <p class="panel__note">It only works before the part yields. After that the line bends, and you need the curve in a later section.</p>
       </section>
 
       <section class="panel">
@@ -66,7 +92,46 @@
       </section>
 
       <section class="panel">
-        <h2><span>3</span>Four ways to load a part</h2>
+        <h2><span>3</span>Work one out by hand</h2>
+        <p>Here are the starting numbers from above, done the way you would on homework:</p>
+        <ol class="steps">
+          <li><strong>Area.</strong> A 16 mm rod: &pi; &times; 8&sup2; = 201 mm&sup2;.</li>
+          <li><strong>Stress.</strong> 30,000 N &divide; 201 mm&sup2; = 149 MPa. (One newton per square millimeter <em>is</em> one MPa, which saves a lot of converting.)</li>
+          <li><strong>Strain.</strong> 149 &divide; 200,000 = 0.00075.</li>
+          <li><strong>Stretch.</strong> 0.00075 &times; 1,000 mm = 0.75 mm.</li>
+          <li><strong>Safe?</strong> Steel yields at 440 MPa, and 440 &divide; 149 = 2.9. That&rsquo;s the <strong>factor of safety</strong>.</li>
+        </ol>
+        <p>Put it all together and the stretch is one formula you&rsquo;ll use constantly:</p>
+        <div class="equation">
+          <p class="formula">&delta; = <i>F</i> <i>L</i> &divide; (<i>A</i> <i>E</i>)</p>
+          <p><strong>In words:</strong> more force or more length means more stretch. A fatter rod or a stiffer metal means less.</p>
+          <dl>
+            <div><dt>&delta;</dt><dd><strong>Stretch</strong>, in mm. Lowercase delta. It&rsquo;s the same thing as &Delta;<i>L</i>.</dd></div>
+            <div><dt><i>F</i></dt><dd>Force, in N.</dd></div>
+            <div><dt><i>L</i></dt><dd>Original length, in mm.</dd></div>
+            <div><dt><i>A</i></dt><dd>Area of the cut face, in mm&sup2;.</dd></div>
+            <div><dt><i>E</i></dt><dd>Young&rsquo;s modulus, in MPa.</dd></div>
+          </dl>
+        </div>
+        <p>It isn&rsquo;t a new idea. It&rsquo;s the first three equations combined, with the stress and strain canceled out.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>4</span>Pull until it breaks</h2>
+        <p>Clamp a sample in a machine, pull it slowly, and plot stress against strain. Nearly everything a data sheet says about strength comes from this one curve:</p>
+        <svg class="chart" viewBox="0 0 480 332" role="img" aria-label="Stress-strain curve: a steep straight line, a bend at yield, a rise to the ultimate strength, then a fall to fracture"><rect class="area" x="52" y="30" width="38" height="250" /><line class="axis" x1="52" x2="468" y1="280" y2="280" /><line class="axis" x1="52" x2="52" y1="30" y2="280" /><polyline class="steel" points="52,280 90,130 96,120 106,114 130,102 165,86 210,72 260,64 300,62 340,66 380,80 410,100 430,122" /><polyline class="aluminum" points="210,72 157,280" style="stroke-dasharray: 5 6; stroke-width: 2" /><circle class="dot" cx="90" cy="130" r="6" /><circle class="dot" cx="300" cy="62" r="6" /><circle class="dot" cx="430" cy="122" r="6" /><text class="label" x="102" y="146">Yield</text><text class="label" x="300" y="46" text-anchor="middle">Ultimate</text><text class="label" x="436" y="146" text-anchor="middle">Break</text><text class="note" x="196" y="214">let go here and</text><text class="note" x="196" y="232">it comes down</text><text class="note" x="196" y="250">the dashed line</text><text class="tick" x="260" y="306" text-anchor="middle">Strain (stretch)</text><text class="note" x="58" y="22">Stress</text></svg>
+        <ul>
+          <li><strong>The straight part</strong> is elastic. Its slope is E. Let go and it returns to zero.</li>
+          <li><strong>Yield</strong> is where it starts to stay bent. Most designs aim to stay below it.</li>
+          <li><strong>Unloading past yield</strong> follows a line parallel to the first one. It gives back the springy part and keeps the rest.</li>
+          <li><strong>Ultimate</strong> is the most stress it ever holds. After that a thin neck forms, and all the stretching happens there.</li>
+          <li><strong>The area under the curve</strong> is the energy it takes to break it. That&rsquo;s toughness, and it&rsquo;s why a strong but brittle metal can be a bad choice for a crash.</li>
+        </ul>
+        <p class="panel__note">A typical shape for a ductile metal, not to scale. The straight part is stretched out so you can see it. Real yielding happens at a fraction of one percent strain.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>5</span>Four ways to load a part</h2>
         <p>Most of the class is one question asked four times: for this kind of load, where is the stress worst?</p>
         <div class="compare">
           <figure>
@@ -86,20 +151,148 @@
             <figcaption><strong>Shear.</strong> Two sides slide past each other, like scissors. In a solid rectangular beam it&rsquo;s worst in the middle.<br /><strong>&tau; = V Q / (I t)</strong></figcaption>
           </figure>
         </div>
+        <h3 style="margin-top: 2.4rem">Cliff notes for those four equations</h3>
+        <div class="equation">
+          <dl>
+            <div><dt>&sigma;</dt><dd><strong>Normal stress.</strong> Pulls straight apart or pushes straight together, in MPa.</dd></div>
+            <div><dt>&tau;</dt><dd><strong>Shear stress.</strong> Slides one layer past the next, in MPa. The Greek letter tau.</dd></div>
+            <div><dt><i>F</i>, <i>A</i></dt><dd>Force in N, and area of the cut face in mm&sup2;.</dd></div>
+            <div><dt><i>T</i></dt><dd><strong>Torque</strong>, the twist on the shaft, in N&middot;mm.</dd></div>
+            <div><dt><i>r</i></dt><dd><strong>Distance from the center</strong> of the shaft to the spot you care about, in mm. At the center it&rsquo;s zero, so the stress is too.</dd></div>
+            <div><dt><i>J</i></dt><dd><strong>Polar moment of inertia.</strong> How well the shape resists twisting, in mm&#8308;. For a solid round shaft it&rsquo;s &pi;<i>d</i>&#8308; &divide; 32, where <i>d</i> is the diameter.</dd></div>
+            <div><dt><i>M</i></dt><dd><strong>Bending moment.</strong> Force times distance at that spot in the beam, in N&middot;mm.</dd></div>
+            <div><dt><i>y</i></dt><dd><strong>Distance from the middle</strong> of the beam, up or down, in mm. The top and bottom are farthest, so they get the most stress.</dd></div>
+            <div><dt><i>I</i></dt><dd><strong>Moment of inertia.</strong> How well the shape resists bending, in mm&#8308;. It gets big when material is far from the middle.</dd></div>
+            <div><dt><i>V</i></dt><dd><strong>Shear force</strong> at that spot in the beam, in N.</dd></div>
+            <div><dt><i>Q</i></dt><dd><strong>First moment of area</strong>, in mm&sup3;. Take the piece of the cut face beyond your spot, and multiply its area by how far its center is from the middle.</dd></div>
+            <div><dt><i>t</i></dt><dd><strong>Width of the beam</strong> where you&rsquo;re looking, in mm. Some books call it <i>b</i>.</dd></div>
+          </dl>
+        </div>
+        <p>Notice they all have the same shape: <strong>the load on top, and how well the shape resists it on the bottom</strong>. Bigger load, more stress. Better shape, less stress.</p>
       </section>
 
       <section class="panel">
-        <h2><span>4</span>Shape can beat material</h2>
+        <h2><span>6</span>Try it: bend a beam</h2>
+        <p>This is a 6061 aluminum bar, 20 mm wide, clamped at the left with a weight on the free end:</p>
+        <div class="controls">
+          <label>Load <output id="beam-load-value"></output><input id="beam-load" type="range" min="10" max="500" step="10" value="200" /></label>
+          <label>Length <output id="beam-length-value"></output><input id="beam-length" type="range" min="100" max="600" step="10" value="300" /></label>
+          <label>Height <output id="beam-height-value"></output><input id="beam-height" type="range" min="5" max="40" step="1" value="15" /></label>
+        </div>
+        <p id="beam-verdict" class="status" aria-live="polite"></p>
+        <svg class="chart" viewBox="0 0 480 220" role="img" aria-label="A clamped beam bending under a load at its free end"><rect x="20" y="20" width="24" height="180" style="fill: #aab1bd" /><polyline id="beam-shape" class="steel" /><path id="beam-arrow" d="M0 -34V-4m-6-6l6 6l6-6" style="fill: none; stroke: #292747; stroke-width: 2.5" /></svg>
+        <div class="stats">
+          <div><strong id="beam-stress"></strong>worst stress, at the wall</div>
+          <div><strong id="beam-sag"></strong>sag at the tip</div>
+        </div>
+        <p style="margin-top: 1.6rem">Try doubling the length, then the height. Length hurts sag by the cube, so twice as long sags 8 times as much. Height helps by the cube too, but it only helps stress by the square.</p>
+        <div class="equation">
+          <p class="formula">&sigma; = 6 <i>F</i> <i>L</i> &divide; (<i>b</i> <i>h</i>&sup2;)</p>
+          <p><strong>In words:</strong> the worst stress grows with the load and the length, and drops fast as the beam gets taller.</p>
+          <dl>
+            <div><dt>&sigma;</dt><dd>Worst stress, at the top and bottom surface next to the wall, in MPa.</dd></div>
+            <div><dt><i>F</i></dt><dd>Force on the tip, in N.</dd></div>
+            <div><dt><i>L</i></dt><dd>Length from the wall to the load, in mm.</dd></div>
+            <div><dt><i>b</i></dt><dd><strong>Width</strong> of the bar, side to side, in mm. The <i>b</i> is for &ldquo;base&rdquo;.</dd></div>
+            <div><dt><i>h</i></dt><dd><strong>Height</strong> of the bar, in the direction it bends, in mm.</dd></div>
+          </dl>
+        </div>
+        <div class="equation">
+          <p class="formula">&delta; = 4 <i>F</i> <i>L</i>&sup3; &divide; (<i>E</i> <i>b</i> <i>h</i>&sup3;)</p>
+          <p><strong>In words:</strong> sag is even more sensitive to length and height than stress is.</p>
+          <dl>
+            <div><dt>&delta;</dt><dd><strong>Sag</strong> at the tip, in mm. Engineers say &ldquo;deflection&rdquo;.</dd></div>
+            <div><dt><i>E</i></dt><dd>Young&rsquo;s modulus, in MPa. It&rsquo;s here because sag depends on the metal. Stress doesn&rsquo;t.</dd></div>
+            <div><dt><i>F</i>, <i>L</i>, <i>b</i>, <i>h</i></dt><dd>Same as above.</dd></div>
+          </dl>
+        </div>
+        <p class="panel__note">Those are M y / I and F L&sup3; / 3 E I with the rectangle&rsquo;s I already plugged in. The drawing uses one scale for length and sag, and stops at the edge of the picture.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>7</span>Shape can beat material</h2>
         <p>Bending stiffness depends on the <strong>cube</strong> of a beam&rsquo;s height. Take a 2&times;4 (really 1.5 by 3.5 inches) and just turn it on its edge. How stiff is it?</p>
         <div class="bar-list">
           <span>Lying flat</span><span><i class="bar" style="width: 11%"></i>1&times;</span>
           <span>On its edge</span><span><i class="bar" style="width: 59.9%"></i>5.4&times;</span>
         </div>
+        <div class="equation">
+          <p class="formula"><i>I</i> = <i>b</i> <i>h</i>&sup3; &divide; 12</p>
+          <p><strong>In words:</strong> for a rectangle, height counts three times over and width counts once.</p>
+          <dl>
+            <div><dt><i>I</i></dt><dd>Moment of inertia, in in&#8308; or mm&#8308;. Bending stiffness is <i>E</i> times <i>I</i>.</dd></div>
+            <div><dt><i>b</i></dt><dd>Width, side to side.</dd></div>
+            <div><dt><i>h</i></dt><dd>Height, in the direction it bends.</dd></div>
+            <div><dt>12</dt><dd>It isn&rsquo;t a fudge factor. It comes from adding up every sliver of the rectangle, each one counted by its distance from the middle, squared.</dd></div>
+          </dl>
+        </div>
+        <p><strong>Flat:</strong> 3.5 &times; 1.5&sup3; &divide; 12 = 0.98. <strong>On edge:</strong> 1.5 &times; 3.5&sup3; &divide; 12 = 5.36. That&rsquo;s where the 5.4 comes from.</p>
         <p>It&rsquo;s the same wood and the same weight. This is why I-beams and tubes exist: they put material far from the middle, where it does the most.</p>
+        <p>Twisting works the same way. Take a solid shaft and drill out the middle, to half its diameter:</p>
+        <div class="stats">
+          <div><strong>25% lighter</strong>because area goes with diameter squared.</div>
+          <div><strong>6% weaker</strong>because twisting strength goes with diameter to the fourth. The middle was hardly helping.</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2><span>8</span>Mohr&rsquo;s circle: the same stress, seen from another angle</h2>
+        <p>This is the part of the class that feels strangest. Take one tiny square of material. Turn your head, and the pull and shear on it change, even though nothing about the load did. So which angle is the worst? Plot every angle at once and you always get a circle:</p>
+        <div class="controls">
+          <label>Pull left and right <output id="sx-value"></output><input id="sx" type="range" min="-100" max="100" step="5" value="80" /></label>
+          <label>Pull up and down <output id="sy-value"></output><input id="sy" type="range" min="-100" max="100" step="5" value="20" /></label>
+          <label>Shear <output id="txy-value"></output><input id="txy" type="range" min="-100" max="100" step="5" value="40" /></label>
+        </div>
+        <svg class="chart" viewBox="0 0 480 330" role="img" aria-label="Mohr's circle for the chosen stresses"><line class="axis" x1="20" x2="460" y1="165" y2="165" /><line class="axis" x1="240" x2="240" y1="15" y2="315" /><circle id="mohr" cy="165" style="fill: rgba(2, 170, 176, 0.12); stroke: #02aab0; stroke-width: 3" /><polyline id="mohr-line" class="aluminum" /><circle id="mohr-a" class="aluminum-dot" r="6" /><circle id="mohr-b" class="aluminum-dot" r="6" /><circle id="mohr-1" class="dot" cy="165" r="6" /><circle id="mohr-2" class="dot" cy="165" r="6" /><text class="tick" x="460" y="184" text-anchor="end">pull</text><text class="tick" x="20" y="184">push</text><text class="tick" x="248" y="26">shear</text></svg>
+        <div class="stats stats--three" aria-live="polite">
+          <div><strong id="s1"></strong>biggest pull</div>
+          <div><strong id="s2"></strong>smallest pull</div>
+          <div><strong id="tmax"></strong>biggest shear</div>
+        </div>
+        <ul style="margin-top: 1.6rem">
+          <li><strong>The orange line</strong> is the angle you started with.</li>
+          <li><strong>The dark dots</strong> are the angles with no shear at all, called the <strong>principal stresses</strong>. You get there by turning the square <strong id="turn"></strong>. On the circle it&rsquo;s double that.</li>
+          <li><strong>The top of the circle</strong> is the biggest shear, always 45&deg; from the principal angles.</li>
+        </ul>
+        <div class="equation">
+          <p class="formula">&sigma;&#8321;, &sigma;&#8322; = <i>C</i> &plusmn; <i>R</i></p>
+          <p><strong>In words:</strong> find the circle&rsquo;s center and its radius. The worst pull is one radius to the right of center, and the smallest is one radius to the left.</p>
+          <dl>
+            <div><dt>&sigma;&#8321;, &sigma;&#8322;</dt><dd>The <strong>principal stresses</strong>, biggest and smallest, in MPa.</dd></div>
+            <div><dt><i>C</i></dt><dd><strong>Center</strong> of the circle: (&sigma;<sub>x</sub> + &sigma;<sub>y</sub>) &divide; 2. It&rsquo;s just the average pull.</dd></div>
+            <div><dt><i>R</i></dt><dd><strong>Radius</strong> of the circle, which is also the biggest shear: &radic;( ((&sigma;<sub>x</sub> &minus; &sigma;<sub>y</sub>) &divide; 2)&sup2; + &tau;<sub>xy</sub>&sup2; ). It&rsquo;s the Pythagorean theorem on the circle.</dd></div>
+            <div><dt>&sigma;<sub>x</sub>, &sigma;<sub>y</sub></dt><dd>Pull left and right, and pull up and down, from the sliders.</dd></div>
+            <div><dt>&tau;<sub>xy</sub></dt><dd>Shear on the square, from the third slider.</dd></div>
+          </dl>
+        </div>
+        <p>You can see it in a broken part. Twist a piece of chalk and it snaps along a 45&deg; spiral, because chalk is weak when pulled and that&rsquo;s the angle where the pull is worst. Try it here: set both pulls to 0 and leave the shear.</p>
+        <p class="panel__note">Stresses in MPa, looking only at this flat plane. Negative means it&rsquo;s being pushed.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>9</span>Buckling: failing without breaking</h2>
+        <p>Push on a long, thin rod and it bows out sideways long before the metal is anywhere near its limit. Take a steel rod 10 mm thick:</p>
+        <div class="bar-list">
+          <span>Pull, any length</span><span><i class="bar" style="width: 48%"></i>34.6 kN</span>
+          <span>Push, 0.5 m long</span><span><i class="bar" style="width: 5.4%"></i>3.9 kN</span>
+          <span>Push, 1 m long</span><span><i class="bar" style="width: 1.4%"></i>1.0 kN</span>
+        </div>
+        <div class="equation">
+          <p class="formula"><i>P</i><sub>cr</sub> = &pi;&sup2; <i>E</i> <i>I</i> &divide; <i>L</i>&sup2;</p>
+          <p><strong>In words:</strong> stiffer and fatter helps, and longer hurts twice over.</p>
+          <dl>
+            <div><dt><i>P</i><sub>cr</sub></dt><dd><strong>Critical load.</strong> The push where it suddenly bows, in N.</dd></div>
+            <div><dt><i>E</i></dt><dd>Young&rsquo;s modulus, in MPa.</dd></div>
+            <div><dt><i>I</i></dt><dd>Moment of inertia, in mm&#8308;. For a round rod it&rsquo;s &pi;<i>d</i>&#8308; &divide; 64. Use the direction it bends most easily.</dd></div>
+            <div><dt><i>L</i></dt><dd>Length between the ends, in mm.</dd></div>
+          </dl>
+        </div>
+        <p>Look at what&rsquo;s missing from that formula: strength. A stronger steel buckles at the same load, because only stiffness and shape count. Cutting the length in half makes it 4 times better, which is why frames and towers have so many cross-braces.</p>
+        <p class="panel__note">Pulling is where 4130 reaches its yield stress of 440 MPa. Buckling is Euler&rsquo;s formula for a perfectly straight rod with ends that are free to pivot.</p>
       </section>
 
       <section class="panel panel--takeaway">
-        <h2><span>5</span>A map of the class</h2>
+        <h2><span>10</span>A map of the class</h2>
         <ol class="steps">
           <li><strong>Stress and strain.</strong> The two ideas above.</li>
           <li><strong>Axial loads.</strong> Rods and bolts being pulled or pushed.</li>
