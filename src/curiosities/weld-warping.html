@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!--
+  HOW TO EDIT THIS PAGE
+  - Change any text between the tags below. Keep the tags themselves.
+  - Each numbered box of the infographic is one <section class="panel">.
+  - The sliders are run by src/scripts/curiosities/weld-warping.js. They find
+    things on this page by id="...", so leave the ids alone.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" type="image/png" href="../assets/favicon.png" />
+    <title>Why does welding warp metal? | Cameron Potter</title>
+    <meta name="description" content="An interactive infographic on why welded parts distort and what keeps them straight." />
+    <link rel="stylesheet" href="../curiosity-page.scss" />
+  </head>
+  <body>
+    <nav class="site-nav">
+      <div class="site-nav__inner">
+        <a class="site-nav__name" href="../index.html">Cameron Potter</a>
+        <div class="site-nav__links">
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#curiosities">Curiosities</a>
+          <a href="../assets/resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="project-page">
+      <a class="project-page__back" href="../index.html#curiosities">&larr; All curiosities</a>
+
+      <div class="project-page__tags"><span>Welding</span></div>
+      <h1>Why does welding warp metal?</h1>
+      <p class="project-page__summary"><strong>Short answer:</strong> hot metal tries to grow, but the cold metal around it won&rsquo;t let it, so it gets squashed. When it cools, it&rsquo;s too short for its spot and drags the part out of shape.</p>
+
+      <section class="panel">
+        <h2><span>1</span>Squashed while hot, too short when cold</h2>
+        <div class="compare compare--three">
+          <figure>
+            <svg class="drawing" viewBox="0 0 220 120" role="img" aria-label="Hot zone pushing outward against cold metal"><rect class="solid" x="10" y="25" width="200" height="70" /><rect class="hot" x="85" y="25" width="50" height="70" /><path class="line" d="M78 60h-20m6-6l-6 6l6 6M142 60h20m-6-6l6 6l-6 6" /></svg>
+            <figcaption><strong>1. Heating.</strong> The weld zone tries to expand, but cold metal on both sides is in the way.</figcaption>
+          </figure>
+          <figure>
+            <svg class="drawing" viewBox="0 0 220 120" role="img" aria-label="Cold metal squeezing the hot zone so it bulges"><rect class="solid" x="10" y="25" width="200" height="70" /><rect class="hot" x="85" y="18" width="50" height="84" rx="8" /><path class="line" d="M50 60h26m-6-6l6 6l-6 6M170 60h-26m6-6l-6 6l6 6" /></svg>
+            <figcaption><strong>2. Squashed.</strong> Hot metal is soft. With no room to get longer, it permanently bulges thicker instead.</figcaption>
+          </figure>
+          <figure>
+            <svg class="drawing" viewBox="0 0 220 120" role="img" aria-label="Cooled weld pulling the surrounding metal inward"><path class="solid" d="M14 25H206V95H14Z" /><rect class="weld" x="92" y="25" width="36" height="70" /><path class="line" d="M52 60h30m-6-6l6 6l-6 6M168 60h-30m6-6l-6 6l6 6" /></svg>
+            <figcaption><strong>3. Cooling.</strong> It shrinks, but now it started out too short, so it pulls everything toward the weld.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2><span>2</span>It takes less heat than you&rsquo;d think</h2>
+        <p>Take a mild steel bar, hold both ends so it can&rsquo;t grow, heat it, then let it cool. Drag to change how hot it gets:</p>
+        <div class="controls">
+          <label>Peak temperature <output id="peak-value"></output><input id="peak" type="range" min="20" max="600" step="10" value="300" /></label>
+        </div>
+        <p class="status" aria-live="polite"><strong id="left-value"></strong> <span id="left-text"></span></p>
+        <svg class="chart" viewBox="0 0 480 332" role="img" aria-label="Stress in a held steel bar as it heats up and cools down"><line class="grid" x1="60" x2="460" y1="258" y2="258" /><text class="tick" x="52" y="263" text-anchor="end">250</text><line class="grid" x1="60" x2="460" y1="204" y2="204" /><text class="tick" x="52" y="209" text-anchor="end">125</text><line class="grid" x1="60" x2="460" y1="150" y2="150" /><text class="tick" x="52" y="155" text-anchor="end">0</text><line class="grid" x1="60" x2="460" y1="96" y2="96" /><text class="tick" x="52" y="101" text-anchor="end">125</text><line class="grid" x1="60" x2="460" y1="42" y2="42" /><text class="tick" x="52" y="47" text-anchor="end">250</text><text class="tick" x="60" y="300" text-anchor="middle">0</text><text class="tick" x="193" y="300" text-anchor="middle">200</text><text class="tick" x="327" y="300" text-anchor="middle">400</text><text class="tick" x="460" y="300" text-anchor="end">600</text><text class="note" x="66" y="16">Pulled (MPa)</text><text class="note" x="66" y="282">Squashed (MPa)</text><polyline id="heating" class="aluminum" /><polyline id="cooling" class="steel" /><circle id="left-dot" class="dot" cx="60" r="7" /><text class="tick" x="260" y="324" text-anchor="middle">Degrees above room temperature (&deg;C)</text></svg>
+        <p class="panel__note">Orange is heating and teal is cooling. Only about 100&nbsp;&deg;C is enough to start permanent squashing, and a weld melts steel at around 1,500&nbsp;&deg;C. This is a simplified calculation using room-temperature properties (250 MPa yield, 200 GPa stiffness). Real steel gets weaker as it heats, so it squashes even more easily.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>3</span>Which way will it bend?</h2>
+        <div class="compare">
+          <figure>
+            <svg class="drawing" viewBox="0 0 220 120" role="img" aria-label="Welded plate slightly smaller than its original outline"><rect class="soft" x="16" y="30" width="188" height="60" /><rect class="solid" x="24" y="34" width="172" height="52" /><rect class="weld" x="106" y="34" width="8" height="52" /></svg>
+            <figcaption><strong>Shrinking.</strong> A V-groove butt weld in steel pulls its plates about 1.5 to 3 mm closer together.</figcaption>
+          </figure>
+          <figure>
+            <svg class="drawing" viewBox="0 0 220 120" role="img" aria-label="Two plates tipped up on either side of a V-shaped weld"><path class="solid" d="M10 60L108 84L108 98L6 74ZM210 60L112 84L112 98L214 74Z" /><path class="weld" d="M96 81L124 81L112 98L108 98Z" /></svg>
+            <figcaption><strong>Folding.</strong> A V-shaped weld is wider on top, so the top shrinks more and the plates tip up.</figcaption>
+          </figure>
+          <figure>
+            <svg class="drawing" viewBox="0 0 220 120" role="img" aria-label="Beam curved toward a weld along its top edge"><path class="solid" d="M10 50Q110 100 210 50L210 66Q110 116 10 66Z" /><path class="red" d="M12 49Q110 98 208 49" /></svg>
+            <figcaption><strong>Bowing.</strong> A long weld on one edge shortens that edge, and the beam curves toward it.</figcaption>
+          </figure>
+          <figure>
+            <svg class="drawing" viewBox="0 0 220 120" role="img" aria-label="Thin sheet rippled like a wave"><path class="line" style="stroke-width:7;stroke:#c9ced8" d="M10 60Q35 25 60 60T110 60T160 60T210 60" /></svg>
+            <figcaption><strong>Buckling.</strong> Thin sheet can&rsquo;t resist the squeeze from the shrinking weld, so it ripples.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2><span>4</span>You can&rsquo;t get rid of it, only move it</h2>
+        <div class="stats">
+          <div><strong>Left free</strong>The part warps, but less stress stays locked inside.</div>
+          <div><strong>Clamped down</strong>The part stays straighter, but more stress stays locked inside, which raises the risk of cracking.</div>
+        </div>
+        <p style="margin-top: 1.6rem">That&rsquo;s why a part can come out of a jig and still spring a little when you let it go.</p>
+      </section>
+
+      <section class="panel panel--takeaway">
+        <h2><span>5</span>So what do you do about it?</h2>
+        <ul>
+          <li><strong>Weld less.</strong> Use the smallest weld that does the job, and close up gaps so there&rsquo;s less to fill.</li>
+          <li><strong>Balance it.</strong> Weld both sides, or alternate around the part&rsquo;s center, so the pulls cancel out.</li>
+          <li><strong>Hold it.</strong> Tack everything first and use a jig or strongbacks.</li>
+          <li><strong>Cheat ahead of time.</strong> Set the parts slightly off in the opposite direction and let the weld pull them straight.</li>
+          <li><strong>Watch out for stainless.</strong> It expands more than plain carbon steel, so it warps more.</li>
+        </ul>
+      </section>
+
+      <div class="sources">
+        <h2>Sources</h2>
+        <ul>
+          <li><a href="https://twi-global.com/technical-knowledge/job-knowledge/distortion-types-and-causes-033">Distortion: types and causes</a> (TWI)</li>
+          <li><a href="https://www.twi-global.com/technical-knowledge/faqs/faq-what-are-the-factors-affecting-distortion">Factors affecting distortion</a> (TWI)</li>
+          <li><a href="https://www.twi-global.com/media-and-events/insights/preventing-and-correcting-weld-material-distortion">Preventing and correcting weld distortion</a> (TWI)</li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section__inner">
+        <a class="site-footer__resume" href="../assets/resume.pdf" target="_blank" rel="noreferrer">View my resume</a>
+        <p>&copy; 2026 Cameron Potter</p>
+      </div>
+    </footer>
+    <script type="module" src="../scripts/curiosities/weld-warping.js"></script>
+  </body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!--
+  HOW TO EDIT THIS PAGE
+  - Change any text between the tags below. Keep the tags themselves.
+  - Each numbered box of the infographic is one <section class="panel">.
+  - The sliders are run by src/scripts/curiosities/deformable-bodies.js. They find
+    things on this page by id="...", so leave the ids alone.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" type="image/png" href="../assets/favicon.png" />
+    <title>What are deformable bodies, and why do they matter? | Cameron Potter</title>
+    <meta name="description" content="An interactive baseline on stress, strain, and how parts stretch, twist and bend." />
+    <link rel="stylesheet" href="../curiosity-page.scss" />
+  </head>
+  <body>
+    <nav class="site-nav">
+      <div class="site-nav__inner">
+        <a class="site-nav__name" href="../index.html">Cameron Potter</a>
+        <div class="site-nav__links">
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#curiosities">Curiosities</a>
+          <a href="../assets/resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="project-page">
+      <a class="project-page__back" href="../index.html#curiosities">&larr; All curiosities</a>
+
+      <div class="project-page__tags"><span>Mechanics</span></div>
+      <h1>What are deformable bodies, and why do they matter?</h1>
+      <p class="project-page__summary"><strong>Short answer:</strong> statics pretends parts are perfectly rigid. Nothing is. Deformable bodies is about how much a part stretches, twists or bends under load, and whether it breaks.</p>
+
+      <section class="panel">
+        <h2><span>1</span>Two ideas carry the whole class</h2>
+        <div class="stats">
+          <div><strong>Stress</strong>How hard the material is being pulled, for its size. Force &divide; area, in MPa.</div>
+          <div><strong>Strain</strong>How much it stretched, for its length. Stretch &divide; original length, with no units.</div>
+        </div>
+        <p style="margin-top: 1.6rem">Dividing by size is the trick. It lets you test one small sample and predict a part of any shape.</p>
+        <p>For small loads, metals act like springs: double the stress and you double the strain. The stiffness is called <strong>Young&rsquo;s modulus</strong>, E.</p>
+        <p class="formula">stress = E &times; strain</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>2</span>Try it: pull on a rod</h2>
+        <p>This rod is 1 meter long. Change the metal, the load and the thickness:</p>
+        <div class="controls">
+          <label>Metal <select id="metal"><option value="steel">Steel (4130)</option><option value="aluminum">Aluminum (6061-T6)</option></select></label>
+          <label>Pulling force <output id="load-value"></output><input id="load" type="range" min="1" max="100" step="1" value="30" /></label>
+          <label>Rod diameter <output id="diameter-value"></output><input id="diameter" type="range" min="8" max="40" step="1" value="16" /></label>
+        </div>
+        <p id="bar-verdict" class="status" aria-live="polite"></p>
+        <div class="meter" aria-hidden="true"><div id="yield-bar"></div></div>
+        <div class="stats stats--three">
+          <div><strong id="stress"></strong>stress</div>
+          <div><strong id="strain"></strong>strain</div>
+          <div><strong id="stretch"></strong>stretch</div>
+        </div>
+        <p class="panel__note">Uses typical values: steel E = 200 GPa and yield 440 MPa, aluminum E = 69 GPa and yield 276 MPa. Notice that aluminum stretches about 3 times as much at the same stress. 10 kN is roughly the weight of a small car.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>3</span>Four ways to load a part</h2>
+        <p>Most of the class is one question asked four times: for this kind of load, where is the stress worst?</p>
+        <div class="compare">
+          <figure>
+            <svg class="drawing" viewBox="0 0 220 120" role="img" aria-label="Bar pulled from both ends"><rect class="solid" x="55" y="45" width="110" height="30" /><path class="line" d="M48 60H14m7-7l-7 7l7 7M172 60h34m-7-7l7 7l-7 7" /></svg>
+            <figcaption><strong>Pull or push.</strong> Stress is the same all the way across.<br /><strong>&sigma; = F / A</strong></figcaption>
+          </figure>
+          <figure>
+            <svg class="drawing" viewBox="0 0 220 120" role="img" aria-label="Shaft twisted in opposite directions at each end"><rect class="solid" x="40" y="42" width="140" height="36" /><path class="soft" d="M40 48L180 72" /><path class="line" d="M28 40a10 22 0 0 0 0 40m-7-5l7 5l3 -8M192 80a10 22 0 0 0 0 -40m7 5l-7-5l-3 8" /></svg>
+            <figcaption><strong>Twist.</strong> Worst at the outer surface, zero at the center. That&rsquo;s why driveshafts can be hollow.<br /><strong>&tau; = T r / J</strong></figcaption>
+          </figure>
+          <figure>
+            <svg class="drawing" viewBox="0 0 220 120" role="img" aria-label="Beam sagging under a load in the middle"><path class="solid" d="M15 48Q110 82 205 48L205 70Q110 104 15 70Z" /><path class="soft" d="M15 59Q110 93 205 59" /><path class="line" d="M110 14v36m-7-7l7 7l7-7" /></svg>
+            <figcaption><strong>Bend.</strong> The top squashes and the bottom stretches. Worst at the top and bottom, zero in the middle.<br /><strong>&sigma; = M y / I</strong></figcaption>
+          </figure>
+          <figure>
+            <svg class="drawing" viewBox="0 0 220 120" role="img" aria-label="Two halves of a block sliding past each other"><rect class="solid" x="30" y="30" width="80" height="60" /><rect class="solid" x="112" y="40" width="80" height="60" /><path class="line" d="M96 20v26m-6-6l6 6l6-6M126 110V84m-6 6l6-6l6 6" /></svg>
+            <figcaption><strong>Shear.</strong> Two sides slide past each other, like scissors. In a solid rectangular beam it&rsquo;s worst in the middle.<br /><strong>&tau; = V Q / (I t)</strong></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2><span>4</span>Shape can beat material</h2>
+        <p>Bending stiffness depends on the <strong>cube</strong> of a beam&rsquo;s height. Take a 2&times;4 (really 1.5 by 3.5 inches) and just turn it on its edge. How stiff is it?</p>
+        <div class="bar-list">
+          <span>Lying flat</span><span><i class="bar" style="width: 11%"></i>1&times;</span>
+          <span>On its edge</span><span><i class="bar" style="width: 59.9%"></i>5.4&times;</span>
+        </div>
+        <p>It&rsquo;s the same wood and the same weight. This is why I-beams and tubes exist: they put material far from the middle, where it does the most.</p>
+      </section>
+
+      <section class="panel panel--takeaway">
+        <h2><span>5</span>A map of the class</h2>
+        <ol class="steps">
+          <li><strong>Stress and strain.</strong> The two ideas above.</li>
+          <li><strong>Axial loads.</strong> Rods and bolts being pulled or pushed.</li>
+          <li><strong>Torsion.</strong> Shafts being twisted.</li>
+          <li><strong>Shear and moment diagrams.</strong> Finding where a beam is loaded hardest. This builds straight on statics.</li>
+          <li><strong>Beam stresses.</strong> Turning those diagrams into stress.</li>
+          <li><strong>Combined loads.</strong> Real parts get pulled, twisted and bent at once.</li>
+          <li><strong>Stress transformation.</strong> The same stress looks different from another angle, and the worst angle is what breaks parts.</li>
+          <li><strong>Beam deflection.</strong> How far it sags, not just whether it holds.</li>
+          <li><strong>Buckling.</strong> Why a long, thin column folds before it&rsquo;s crushed.</li>
+        </ol>
+        <p class="panel__note">Topic order is from a Fall 2026 Georgia Tech COE 3001 syllabus. Other sections may differ.</p>
+      </section>
+
+      <div class="sources">
+        <h2>Sources</h2>
+        <ul>
+          <li><a href="https://syllabus.gatech.edu/sites/default/files/2026-04/COE3001_Syllabus_v1_2026%20Fall.pdf">COE 3001 syllabus, Fall 2026</a> (Georgia Tech)</li>
+          <li><a href="https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/resources/3_11_f_99_coursetextbook_pdf/">Modules in Mechanics of Materials</a> (David Roylance, MIT OpenCourseWare)</li>
+          <li><a href="https://makeitfrom.com/material-properties/Normalized-4130-Cr-Mo-Steel">Normalized 4130 steel properties</a> (MakeItFrom)</li>
+          <li><a href="https://www.aerospacemetals.com/wp-content/uploads/2023/06/Aluminum-6061-T6-6061-T651.pdf">6061-T6 data sheet</a> (Aerospace Metals)</li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section__inner">
+        <a class="site-footer__resume" href="../assets/resume.pdf" target="_blank" rel="noreferrer">View my resume</a>
+        <p>&copy; 2026 Cameron Potter</p>
+      </div>
+    </footer>
+    <script type="module" src="../scripts/curiosities/deformable-bodies.js"></script>
+  </body>
+</html>

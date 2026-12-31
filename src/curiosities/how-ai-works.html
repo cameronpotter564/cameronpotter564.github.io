@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!--
+  HOW TO EDIT THIS PAGE
+  - Change any text between the tags below. Keep the tags themselves.
+  - Each numbered box of the infographic is one <section class="panel">.
+  - The sliders are run by src/scripts/curiosities/how-ai-works.js. They find
+    things on this page by id="...", so leave the ids alone.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" type="image/png" href="../assets/favicon.png" />
+    <title>How does AI actually work, from transistors to chatbots? | Cameron Potter</title>
+    <meta name="description" content="An interactive climb from a single transistor up to a large language model." />
+    <link rel="stylesheet" href="../curiosity-page.scss" />
+  </head>
+  <body>
+    <nav class="site-nav">
+      <div class="site-nav__inner">
+        <a class="site-nav__name" href="../index.html">Cameron Potter</a>
+        <div class="site-nav__links">
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#curiosities">Curiosities</a>
+          <a href="../assets/resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="project-page">
+      <a class="project-page__back" href="../index.html#curiosities">&larr; All curiosities</a>
+
+      <div class="project-page__tags"><span>Computing</span></div>
+      <h1>How does AI actually work, from transistors to chatbots?</h1>
+      <p class="project-page__summary"><strong>Short answer:</strong> a chatbot predicts the next bit of text, over and over. Underneath, that&rsquo;s a huge pile of multiplying and adding, done by billions of tiny switches. Here&rsquo;s the climb, one layer at a time.</p>
+
+      <section class="panel">
+        <h2><span>1</span>The transistor: a switch with no moving parts</h2>
+        <p>A transistor is a switch controlled by voltage. Put voltage on its gate and current can flow. Take it away and the current stops. On is 1, off is 0.</p>
+        <div class="compare">
+          <figure>
+            <svg class="drawing" viewBox="0 0 220 120" role="img" aria-label="Open switch"><path class="line" d="M20 80H85M85 80L130 55M135 80H200M110 30V52" /><text x="110" y="22" text-anchor="middle">gate: 0</text><text x="110" y="108" text-anchor="middle">no current</text></svg>
+            <figcaption><strong>Off.</strong> The path is broken.</figcaption>
+          </figure>
+          <figure>
+            <svg class="drawing" viewBox="0 0 220 120" role="img" aria-label="Closed switch"><path class="teal" d="M20 80H200" /><path class="line" d="M110 30V74" /><text x="110" y="22" text-anchor="middle">gate: 1</text><text x="110" y="108" text-anchor="middle">current flows</text></svg>
+            <figcaption><strong>On.</strong> The path is connected.</figcaption>
+          </figure>
+        </div>
+        <p>One NVIDIA H100, a chip built for AI, has <strong>80 billion</strong> of them.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>2</span>Logic gates: switches that make decisions</h2>
+        <p>Wire four transistors together and you get a <strong>NAND gate</strong>. Its output turns off only when both inputs are on. Try it:</p>
+        <div class="controls">
+          <label><input id="nand-a" type="checkbox" /> Input A</label>
+          <label><input id="nand-b" type="checkbox" /> Input B</label>
+        </div>
+        <p class="status" aria-live="polite">Output: <strong id="nand-out"></strong></p>
+        <p id="nand-why"></p>
+        <p>That one gate is enough. Every other kind of digital logic can be built from NAND gates.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>3</span>Arithmetic: gates that add</h2>
+        <p>Combine gates and they can do math in binary. This adder really is using only the NAND rule from the last step:</p>
+        <div class="controls">
+          <label>First number <output id="add-a-value"></output><input id="add-a" type="range" min="0" max="15" step="1" value="6" /></label>
+          <label>Second number <output id="add-b-value"></output><input id="add-b" type="range" min="0" max="15" step="1" value="7" /></label>
+        </div>
+        <pre id="sum" class="sum" aria-live="polite"></pre>
+        <p style="margin-top: 1.6rem">Multiplying is just shifting and adding, so now the chip can do that too.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>4</span>The AI chip: the same sum, all at once</h2>
+        <p>AI mostly needs one operation: multiply two numbers, add the result to a running total, repeat. A normal processor does a handful at a time. An AI chip lays out thousands of these units side by side.</p>
+        <div class="stats">
+          <div><strong>1,000 trillion</strong>calculations per second on one H100, at the low precision AI uses</div>
+          <div><strong>3 terabytes</strong>of data read from its memory every second to keep up</div>
+        </div>
+        <p class="panel__note">Peak figures from NVIDIA&rsquo;s preliminary specs. Real programs get less.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>5</span>The neural network: sums with adjustable dials</h2>
+        <p>An artificial neuron multiplies each input by a <strong>weight</strong>, adds them up, and passes the result through a simple curve. The weights are dials that say how much each input matters.</p>
+        <p class="formula">output = curve(input&#8321; &times; weight&#8321; + input&#8322; &times; weight&#8322; + &hellip;)</p>
+        <p>One neuron does very little. Stack them in layers, and later layers can combine simple patterns into complicated ones. GPT-3, a language model from 2020, has 96 layers and <strong>175 billion</strong> dials.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>6</span>Words become numbers</h2>
+        <p>A computer can&rsquo;t multiply words. So text is chopped into pieces called <strong>tokens</strong>, and each one becomes a long list of numbers. In the largest GPT-3 that list has 12,288 numbers.</p>
+        <p>Those lists are learned, and words used in similar ways end up with similar lists. You can think of it as a map where &ldquo;mill&rdquo; sits near &ldquo;lathe&rdquo; and far from &ldquo;banana&rdquo;.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>7</span>Attention: words look at each other</h2>
+        <p>What does &ldquo;it&rdquo; mean here? You know right away, but a computer needs a way to work it out. <strong>Attention</strong> lets each word score how relevant the others are, then mix in information from the ones that matter:</p>
+        <p class="words"><span style="background: rgba(2, 170, 176, 0.05)">The</span> <span style="background: rgba(2, 170, 176, 0.62)">trophy</span> <span style="background: rgba(2, 170, 176, 0.05)">didn&rsquo;t</span> <span style="background: rgba(2, 170, 176, 0.10)">fit</span> <span style="background: rgba(2, 170, 176, 0.04)">in</span> <span style="background: rgba(2, 170, 176, 0.04)">the</span> <span style="background: rgba(2, 170, 176, 0.16)">suitcase</span> <span style="background: rgba(2, 170, 176, 0.05)">because</span> <span class="focus">it</span> was too big.</p>
+        <p>Darker means more relevant to &ldquo;it&rdquo;. This idea is the core of the <strong>transformer</strong>, introduced in 2017. It&rsquo;s the T in GPT.</p>
+        <p class="panel__note">The shading is made up to show the idea. Real models run many of these at once, and the patterns are messier.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>8</span>Training: guess, check, nudge</h2>
+        <ol class="steps">
+          <li>Show the model some text with the next word hidden.</li>
+          <li>It guesses. At first the guesses are random.</li>
+          <li>Measure how wrong it was.</li>
+          <li>Work backward to see which way each dial should turn, and nudge them all slightly.</li>
+          <li>Repeat. GPT-3 trained on about <strong>300 billion</strong> tokens.</li>
+        </ol>
+        <p>Nobody writes in the rules of grammar or facts about history. The model picks them up because they help it guess better. Chatbots then get extra training on good answers, so they respond helpfully instead of just continuing your text.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>9</span>Writing: one word at a time</h2>
+        <p>To write, the model scores every possible next token, picks one, adds it to the text, and starts again. The <strong>temperature</strong> setting controls how adventurous it is:</p>
+        <p class="words">&ldquo;The race car went around the&nbsp;<span class="focus">&nbsp;?&nbsp;</span>&rdquo;</p>
+        <div class="controls">
+          <label>Temperature <output id="temperature-value"></output><input id="temperature" type="range" min="0.2" max="3" step="0.1" value="1" /></label>
+        </div>
+        <div class="bar-list">
+          <span>road</span><span><i id="bar-road" class="bar"></i><span id="chance-road"></span></span>
+          <span>track</span><span><i id="bar-track" class="bar"></i><span id="chance-track"></span></span>
+          <span>floor</span><span><i id="bar-floor" class="bar"></i><span id="chance-floor"></span></span>
+          <span>moon</span><span><i id="bar-moon" class="bar"></i><span id="chance-moon"></span></span>
+          <span>spoon</span><span><i id="bar-spoon" class="bar"></i><span id="chance-spoon"></span></span>
+        </div>
+        <p class="panel__note">The five words and their starting scores are made up. The math that turns scores into chances is the real thing.</p>
+      </section>
+
+      <section class="panel panel--takeaway">
+        <h2><span>10</span>The whole climb</h2>
+        <ul>
+          <li>Transistors make <strong>gates</strong>.</li>
+          <li>Gates make <strong>arithmetic</strong>.</li>
+          <li>Arithmetic, done billions of times, makes a <strong>neural network</strong>.</li>
+          <li>Training turns its dials until it <strong>predicts text</strong> well.</li>
+          <li>Predict one word at a time and you get a <strong>conversation</strong>.</li>
+        </ul>
+        <p>It also explains why chatbots can be confidently wrong. They&rsquo;re built to produce likely text, and likely isn&rsquo;t the same as true.</p>
+        <p class="panel__note">The open question: we know every step of the math, but not fully why those particular dial settings produce the abilities they do. Researchers are still working on that.</p>
+      </section>
+
+      <div class="sources">
+        <h2>Sources</h2>
+        <ul>
+          <li><a href="https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/">NVIDIA Hopper architecture in depth</a> (NVIDIA)</li>
+          <li><a href="https://engineering.purdue.edu/%7Evlsi/EE456/6-logic-style1.pdf">Combinational logic gates in CMOS</a> (Purdue University)</li>
+          <li><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> (Vaswani et al., 2017)</li>
+          <li><a href="https://arxiv.org/abs/2005.14165">Language Models are Few-Shot Learners</a> (Brown et al., 2020, the GPT-3 paper)</li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section__inner">
+        <a class="site-footer__resume" href="../assets/resume.pdf" target="_blank" rel="noreferrer">View my resume</a>
+        <p>&copy; 2026 Cameron Potter</p>
+      </div>
+    </footer>
+    <script type="module" src="../scripts/curiosities/how-ai-works.js"></script>
+  </body>
+</html>

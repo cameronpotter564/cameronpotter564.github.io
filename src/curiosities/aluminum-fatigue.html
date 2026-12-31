@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!--
+  HOW TO EDIT THIS PAGE
+  - Change any text between the tags below. Keep the tags themselves.
+  - Each numbered box of the infographic is one <section class="panel">.
+  - The chart is drawn by the <svg> code. Its labels are the <text> lines.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" type="image/png" href="../assets/favicon.png" />
+    <title>Why does aluminum eventually crack? | Cameron Potter</title>
+    <meta name="description" content="An infographic on metal fatigue: why steel can level off while aluminum keeps getting weaker." />
+    <link rel="stylesheet" href="../curiosity-page.scss" />
+  </head>
+  <body>
+    <nav class="site-nav">
+      <div class="site-nav__inner">
+        <a class="site-nav__name" href="../index.html">Cameron Potter</a>
+        <div class="site-nav__links">
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#curiosities">Curiosities</a>
+          <a href="../assets/resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="project-page">
+      <a class="project-page__back" href="../index.html#curiosities">&larr; All curiosities</a>
+
+      <div class="project-page__tags"><span>Materials</span></div>
+      <h1>Why does aluminum eventually crack when steel can last forever?</h1>
+      <p class="project-page__summary">
+        <strong>Short answer:</strong> below a certain stress, steel mostly stops
+        accumulating damage. Aluminum has no such safe zone, so even small loads
+        add up if you repeat them enough times.
+      </p>
+
+      <section class="panel">
+        <h2><span>1</span>Small loads add up</h2>
+        <p>
+          Bend a paperclip once and it&rsquo;s fine. Bend it back and forth and it
+          snaps. That&rsquo;s <strong>fatigue</strong>: a tiny crack grows a little
+          with each cycle, at loads the part could easily hold once.
+        </p>
+        <p>Cycles pile up fast. On a shaft spinning at 10,000 rpm:</p>
+        <div class="stats">
+          <div><strong>100 minutes</strong>to reach 1 million cycles</div>
+          <div><strong>35 days</strong>to reach 500 million cycles</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2><span>2</span>Steel levels off, aluminum doesn&rsquo;t</h2>
+        <p>How much repeated stress (in MPa) each metal survives, by number of cycles:</p>
+        <svg class="chart" viewBox="0 0 480 332" role="img" aria-label="Fatigue curves. Steel drops until about 1 million cycles, then stays level near 320 MPa. Aluminum keeps dropping and reaches 97 MPa at 500 million cycles.">
+            <line class="grid" x1="52" x2="468" y1="280" y2="280" /><text class="tick" x="44" y="285" text-anchor="end">0</text>
+            <line class="grid" x1="52" x2="468" y1="228" y2="228" /><text class="tick" x="44" y="233" text-anchor="end">100</text>
+            <line class="grid" x1="52" x2="468" y1="176" y2="176" /><text class="tick" x="44" y="181" text-anchor="end">200</text>
+            <line class="grid" x1="52" x2="468" y1="124" y2="124" /><text class="tick" x="44" y="129" text-anchor="end">300</text>
+            <line class="grid" x1="52" x2="468" y1="72" y2="72" /><text class="tick" x="44" y="77" text-anchor="end">400</text>
+            <line class="grid" x1="52" x2="468" y1="20" y2="20" /><text class="tick" x="44" y="25" text-anchor="end">500</text>
+            <text class="tick" x="52" y="300" text-anchor="middle">10K</text>
+            <text class="tick" x="135" y="300" text-anchor="middle">100K</text>
+            <text class="tick" x="218" y="300" text-anchor="middle">1M</text>
+            <text class="tick" x="302" y="300" text-anchor="middle">10M</text>
+            <text class="tick" x="385" y="300" text-anchor="middle">100M</text>
+            <text class="tick" x="468" y="300" text-anchor="end">1B</text>
+            <polyline class="steel" points="52.0,46.0 56.2,48.0 60.3,50.0 64.5,51.9 68.6,53.8 72.8,55.8 77.0,57.7 81.1,59.6 85.3,61.4 89.4,63.3 93.6,65.1 97.8,66.9 101.9,68.7 106.1,70.5 110.2,72.3 114.4,74.1 118.6,75.8 122.7,77.6 126.9,79.3 131.0,81.0 135.2,82.7 139.4,84.3 143.5,86.0 147.7,87.7 151.8,89.3 156.0,90.9 160.2,92.5 164.3,94.1 168.5,95.7 172.6,97.2 176.8,98.8 181.0,100.3 185.1,101.9 189.3,103.4 193.4,104.9 197.6,106.4 201.8,107.8 205.9,109.3 210.1,110.7 214.2,112.2 218.4,113.6 468.0,113.6" />
+            <polyline class="aluminum" points="52.0,160.4 62.4,163.1 72.8,165.8 83.2,168.4 93.6,170.9 104.0,173.4 114.4,175.8 124.8,178.2 135.2,180.5 145.6,182.7 156.0,184.9 166.4,187.1 176.8,189.2 187.2,191.3 197.6,193.3 208.0,195.3 218.4,197.2 228.8,199.1 239.2,200.9 249.6,202.7 260.0,204.4 270.4,206.2 280.8,207.8 291.2,209.5 301.6,211.1 312.0,212.6 322.4,214.2 332.8,215.7 343.2,217.1 353.6,218.6 364.0,220.0 374.4,221.3 384.8,222.6 395.2,224.0 405.6,225.2 416.0,226.5 426.4,227.7 436.8,228.9 447.2,230.0 457.6,231.2 468.0,232.3" />
+            <circle class="aluminum-dot" cx="443.0" cy="229.6" r="5" />
+            <text class="label" x="235" y="86">Steel (4130)</text><text class="note" x="235" y="104">levels off near 320 MPa</text>
+            <text class="label" x="60" y="246">Aluminum (6061-T6)</text><text class="note" x="60" y="264">still dropping: 97 MPa at 500M</text>
+            <text class="tick" x="260" y="324" text-anchor="middle">Number of load cycles</text>
+        </svg>
+        <p class="panel__note">
+          Curve shapes are illustrative. The labeled 320 and 97 MPa values are published
+          typical figures for smooth lab samples, not design numbers.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2><span>3</span>Carbon gets in the crack&rsquo;s way</h2>
+        <div class="compare">
+          <figure>
+            <svg viewBox="0 0 220 120" role="img" aria-label="Carbon atoms gathered at a crack tip in steel, stopping the crack"><circle class="atom" cx="20" cy="18" r="8" /><circle class="atom" cx="50" cy="18" r="8" /><circle class="atom" cx="80" cy="18" r="8" /><circle class="atom" cx="110" cy="18" r="8" /><circle class="atom" cx="140" cy="18" r="8" /><circle class="atom" cx="170" cy="18" r="8" /><circle class="atom" cx="200" cy="18" r="8" /><circle class="atom" cx="20" cy="46" r="8" /><circle class="atom" cx="50" cy="46" r="8" /><circle class="atom" cx="80" cy="46" r="8" /><circle class="atom" cx="110" cy="46" r="8" /><circle class="atom" cx="140" cy="46" r="8" /><circle class="atom" cx="170" cy="46" r="8" /><circle class="atom" cx="200" cy="46" r="8" /><circle class="atom" cx="20" cy="74" r="8" /><circle class="atom" cx="50" cy="74" r="8" /><circle class="atom" cx="80" cy="74" r="8" /><circle class="atom" cx="110" cy="74" r="8" /><circle class="atom" cx="140" cy="74" r="8" /><circle class="atom" cx="170" cy="74" r="8" /><circle class="atom" cx="200" cy="74" r="8" /><circle class="atom" cx="20" cy="102" r="8" /><circle class="atom" cx="50" cy="102" r="8" /><circle class="atom" cx="80" cy="102" r="8" /><circle class="atom" cx="110" cy="102" r="8" /><circle class="atom" cx="140" cy="102" r="8" /><circle class="atom" cx="170" cy="102" r="8" /><circle class="atom" cx="200" cy="102" r="8" /><path class="crack" d="M0 60 L22 55 L38 65 L56 58" /><circle class="carbon" cx="65" cy="46" r="5" /><circle class="carbon" cx="65" cy="74" r="5" /><circle class="carbon" cx="80" cy="60" r="5" /><circle class="carbon" cx="95" cy="46" r="5" /><circle class="carbon" cx="95" cy="74" r="5" /></svg>
+            <figcaption><strong>Steel.</strong> Small carbon atoms sit between the iron atoms. They collect where the metal is deforming and harden it, which can stop a tiny crack.</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 220 120" role="img" aria-label="A crack running further through aluminum"><circle class="atom" cx="20" cy="18" r="8" /><circle class="atom" cx="50" cy="18" r="8" /><circle class="atom" cx="80" cy="18" r="8" /><circle class="atom" cx="110" cy="18" r="8" /><circle class="atom" cx="140" cy="18" r="8" /><circle class="atom" cx="170" cy="18" r="8" /><circle class="atom" cx="200" cy="18" r="8" /><circle class="atom" cx="20" cy="46" r="8" /><circle class="atom" cx="50" cy="46" r="8" /><circle class="atom" cx="80" cy="46" r="8" /><circle class="atom" cx="110" cy="46" r="8" /><circle class="atom" cx="140" cy="46" r="8" /><circle class="atom" cx="170" cy="46" r="8" /><circle class="atom" cx="200" cy="46" r="8" /><circle class="atom" cx="20" cy="74" r="8" /><circle class="atom" cx="50" cy="74" r="8" /><circle class="atom" cx="80" cy="74" r="8" /><circle class="atom" cx="110" cy="74" r="8" /><circle class="atom" cx="140" cy="74" r="8" /><circle class="atom" cx="170" cy="74" r="8" /><circle class="atom" cx="200" cy="74" r="8" /><circle class="atom" cx="20" cy="102" r="8" /><circle class="atom" cx="50" cy="102" r="8" /><circle class="atom" cx="80" cy="102" r="8" /><circle class="atom" cx="110" cy="102" r="8" /><circle class="atom" cx="140" cy="102" r="8" /><circle class="atom" cx="170" cy="102" r="8" /><circle class="atom" cx="200" cy="102" r="8" /><path class="crack" d="M0 60 L22 55 L38 65 L56 58 L80 65 L104 55 L128 65 L152 57 L176 62" /></svg>
+            <figcaption><strong>Aluminum.</strong> There&rsquo;s no carbon doing that job, so a small crack can keep creeping forward.</figcaption>
+          </figure>
+        </div>
+        <p class="panel__note">
+          This is a leading explanation, not the whole story. Researchers are still working
+          out the details. Drawings are simplified and not to scale.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2><span>4</span>By weight, it&rsquo;s closer than it looks</h2>
+        <p>Aluminum is about a third the density of steel. Divide fatigue strength by density and most of the gap closes:</p>
+        <table class="bars">
+          <thead><tr><th>Metal</th><th>Fatigue strength</th><th>Density</th><th>Strength &divide; density</th></tr></thead>
+          <tbody>
+            <tr><th>Steel (4130)</th><td>320 MPa</td><td>7.8 g/cm&sup3;</td><td><i class="bar bar--steel" style="width: 41%"></i>41</td></tr>
+            <tr><th>Aluminum (6061-T6)</th><td>97 MPa</td><td>2.7 g/cm&sup3;</td><td><i class="bar bar--aluminum" style="width: 36%"></i>36</td></tr>
+          </tbody>
+        </table>
+        <p class="panel__note">Aluminum&rsquo;s value is at 500 million cycles.</p>
+      </section>
+
+      <section class="panel panel--takeaway">
+        <h2><span>5</span>So what do you do about it?</h2>
+        <ul>
+          <li><strong>Steel:</strong> keep the stress under the limit and fatigue mostly stops being the problem.</li>
+          <li><strong>Aluminum:</strong> give the part a lifespan. Estimate its cycles, inspect it, and replace it before it runs out.</li>
+          <li><strong>Both:</strong> avoid sharp corners, rough surfaces and poor welds. That&rsquo;s where cracks start.</li>
+        </ul>
+        <p class="panel__note">
+          Fine print: &ldquo;forever&rdquo; is generous. Corrosion can erase steel&rsquo;s limit, and
+          some research suggests that no metal has a true one at extremely high cycle counts.
+        </p>
+      </section>
+
+      <div class="sources">
+        <h2>Sources</h2>
+        <ul>
+          <li><a href="https://www.aerospacemetals.com/wp-content/uploads/2023/06/Aluminum-6061-T6-6061-T651.pdf">6061-T6 data sheet</a> (Aerospace Metals)</li>
+          <li><a href="https://makeitfrom.com/material-properties/Normalized-4130-Cr-Mo-Steel">Normalized 4130 steel properties</a> (MakeItFrom)</li>
+          <li><a href="https://catalog.lib.kyushu-u.ac.jp/opac_download_md/1866299/eng2696.pdf">Roles of interstitial carbon on fatigue crack resistance of ferritic steels</a> (Kyushu University)</li>
+          <li><a href="https://en.wikipedia.org/wiki/Fatigue_limit">Fatigue limit</a> (Wikipedia)</li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section__inner">
+        <a class="site-footer__resume" href="../assets/resume.pdf" target="_blank" rel="noreferrer">View my resume</a>
+        <p>&copy; 2026 Cameron Potter</p>
+      </div>
+    </footer>
+  </body>
+</html>
