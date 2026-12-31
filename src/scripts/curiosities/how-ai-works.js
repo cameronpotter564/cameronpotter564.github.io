@@ -1,14 +1,45 @@
 import { $, onChange } from "./helpers";
 
-// 1. A NAND gate: the output is off only when both inputs are on.
-onChange(["nand-a", "nand-b"], () => {
-  const a = $("nand-a").checked;
-  const b = $("nand-b").checked;
-  const out = !(a && b);
-  $("nand-out").textContent = out ? "1 (on)" : "0 (off)";
-  $("nand-why").textContent = out
-    ? "At least one of the two bottom switches is open, so the output stays connected to power."
-    : "Both bottom switches are closed, so the output is connected to ground.";
+// 1. The gate circuits. Each transistor in the page's drawings says which type it
+// is, what drives its gate, and what its two ends touch. This works out the voltage
+// on every wire from that, the same way the real circuit would.
+function solve(circuit, inputs) {
+  const volts = { power: 1, ground: 0, ...inputs };
+  const fets = [...circuit.querySelectorAll(".fet")];
+  const isOn = ({ dataset }) => volts[dataset.gate] === (dataset.type === "n" ? 1 : 0);
+  for (let changed = true; changed; ) {
+    changed = false;
+    fets.filter(isOn).forEach(({ dataset }) => {
+      const [a, b] = dataset.ends.split(" ");
+      if (a in volts === b in volts) return;
+      if (a in volts) volts[b] = volts[a];
+      else volts[a] = volts[b];
+      changed = true;
+    });
+  }
+  return { volts, fets, isOn };
+}
+
+document.querySelectorAll(".gate").forEach((gate) => {
+  const rows = [...gate.querySelectorAll("button")];
+  const show = (row) => {
+    const { volts, fets, isOn } = solve(gate, { A: +row.dataset.a, B: +row.dataset.b });
+    gate.querySelectorAll("[data-net]").forEach((wire) => {
+      const v = volts[wire.dataset.net];
+      wire.classList.toggle("is-one", v === 1);
+      wire.classList.toggle("is-zero", v === 0);
+    });
+    fets.forEach((fet) => {
+      fet.classList.toggle("on", isOn(fet));
+      fet.classList.toggle("off", !isOn(fet));
+    });
+    rows.forEach((r) => r.setAttribute("aria-pressed", r === row));
+    gate.querySelector(".gate__why").textContent = volts.out
+      ? "Path to power, so Out = 1"
+      : "Path to ground, so Out = 0";
+  };
+  rows.forEach((row) => row.addEventListener("click", () => show(row)));
+  show(rows[rows.length - 1]);
 });
 
 // 2. Adding with nothing but NAND gates.
