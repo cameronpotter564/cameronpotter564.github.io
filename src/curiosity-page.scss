@@ -292,6 +292,9 @@ $series-aluminum: #d9622b;
   font-size: 1.5rem;
   margin: 1.6rem 0;
 
+  // Long names wrap on phones, so the bars keep their room.
+  @include respond(phone) { grid-template-columns: minmax(0, 11rem) 1fr; }
+
   .bar {
     display: inline-block;
     height: 1.6rem;
@@ -319,4 +322,29 @@ $series-aluminum: #d9622b;
 
   span { padding: 0.4rem 0.6rem; border-radius: 0.4rem; }
   .focus { outline: 2px solid $dark-blue-text; }
+}
+
+// ----- Two-column "this stands for that" table -----
+.legend {
+  width: 100%;
+  margin-bottom: 1.6rem;
+  font-size: 1.6rem;
+
+  th, td { padding: 1.2rem 1.6rem 1.2rem 0; text-align: left; vertical-align: top; }
+  th { width: 45%; }
+  tr + tr { border-top: 1px solid #dfe3e8; }
+}
+
+.panel h3 { font-size: 1.7rem; font-weight: 700; margin: 0 0 1rem; }
+
+.ring {
+  display: block;
+  width: 100%;
+  max-width: 60rem;
+  margin: 1.6rem auto;
+
+  .stop { fill: $primary-color; }
+  .stop--hot { fill: $series-aluminum; }
+  .strong { font-weight: 700; }
+  text { font-size: 15px; }
 }

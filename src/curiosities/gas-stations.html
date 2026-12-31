@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!--
+  HOW TO EDIT THIS PAGE
+  - Change any text between the tags below. Keep the tags themselves.
+  - Each numbered box of the infographic is one <section class="panel">.
+  - The sliders are run by src/scripts/curiosities/gas-stations.js. They find
+    things on this page by id="...", so leave the ids alone.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" type="image/png" href="../assets/favicon.png" />
+    <title>How does a gas station decide what to charge? | Cameron Potter</title>
+    <meta name="description" content="An interactive infographic on gas station economics: margins, city and small town prices, and pricing algorithms." />
+    <link rel="stylesheet" href="../curiosity-page.scss" />
+  </head>
+  <body>
+    <nav class="site-nav">
+      <div class="site-nav__inner">
+        <a class="site-nav__name" href="../index.html">Cameron Potter</a>
+        <div class="site-nav__links">
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#curiosities">Curiosities</a>
+          <a href="../assets/resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="project-page">
+      <a class="project-page__back" href="../index.html#curiosities">&larr; All curiosities</a>
+
+      <div class="project-page__tags"><span>Economics</span></div>
+      <h1>How does a gas station decide what to charge?</h1>
+      <p class="project-page__summary"><strong>Short answer:</strong> mostly by watching two things: what the next truckload will cost, and the sign across the street. The station keeps only about a dime a gallon, so the store inside matters as much as the pump.</p>
+
+      <section class="panel">
+        <h2><span>1</span>Where your money goes</h2>
+        <p>In 2025, regular gas in the U.S. averaged $3.10 a gallon. It split up like this:</p>
+        <div class="bar-list">
+          <span>Crude oil</span><span><i class="bar" style="width: 62.0%"></i>$1.59</span>
+          <span>Distribution &amp; marketing</span><span><i class="bar" style="width: 21.4%"></i>$0.55</span>
+          <span>Taxes</span><span><i class="bar" style="width: 19.9%"></i>$0.51</span>
+          <span>Refining</span><span><i class="bar" style="width: 17.2%"></i>$0.44</span>
+        </div>
+        <p>The station doesn&rsquo;t control most of that. Oil is about half the price, and a barrel holds 42 gallons, so every $1 change in a barrel moves gas by about 2.4 cents.</p>
+        <p class="panel__note">The station&rsquo;s share is inside &ldquo;distribution &amp; marketing&rdquo;. The parts don&rsquo;t add up exactly because of rounding.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>2</span>What the station keeps</h2>
+        <p>Stations mark gas up about 35 cents a gallon. Then the bills come out:</p>
+        <div class="bar-list">
+          <span>Card fees</span><span><i class="bar" style="width: 62.0%"></i>8.4&cent;</span>
+          <span>Delivery</span><span><i class="bar" style="width: 44.3%"></i>6&cent;</span>
+          <span>Running the store</span><span><i class="bar" style="width: 44.3%"></i>6&cent;</span>
+          <span>Equipment</span><span><i class="bar" style="width: 14.8%"></i>2&cent;</span>
+          <span>Theft and loss</span><span><i class="bar" style="width: 7.4%"></i>1&cent;</span>
+        </div>
+        <div class="stats">
+          <div><strong>10 to 15&cent;</strong>left per gallon, before taxes. That&rsquo;s under $2 on a 12-gallon fill-up.</div>
+          <div><strong>57%</strong>of people who fill up also go inside, where snacks and drinks earn a much bigger markup.</div>
+        </div>
+        <p style="margin-top: 1.6rem">So cheap gas is partly bait. One estimate puts the store at about 30% of a station&rsquo;s sales but 70% of its profit.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>3</span>Setting today&rsquo;s price</h2>
+        <ol class="steps">
+          <li><strong>What will the next truckload cost?</strong> Not what the gas already in the tank cost. The station has to buy more at tomorrow&rsquo;s price.</li>
+          <li><strong>What&rsquo;s across the street charging?</strong> The prices are on giant signs, and drivers will switch over a few cents.</li>
+          <li><strong>Who&rsquo;s driving by?</strong> A station at a highway exit can charge more, because its customers are in a hurry and don&rsquo;t know the area.</li>
+        </ol>
+        <p>Prices also go <strong>up like a rocket and down like a feather</strong>. When oil jumps, stations have to raise prices quickly. When it drops, they can take their time, because drivers have gotten used to paying more.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>4</span>City or middle of nowhere?</h2>
+        <p>A lone station in a small town has two things pushing its price up. There&rsquo;s nobody nearby to compete with, and the same bills get spread over fewer gallons. Try it:</p>
+        <div class="controls">
+          <label>Gallons sold per day <output id="gallons-value"></output><input id="gallons" type="range" min="500" max="6000" step="100" value="1000" /></label>
+        </div>
+        <p class="status" aria-live="polite"><strong id="per-gallon"></strong> of every gallon goes to fixed bills</p>
+        <p class="panel__note">Assumes $600 a day in fixed bills, which is a made-up round number.</p>
+        <div class="compare" style="margin-top: 2.4rem">
+          <div><h3>Pushes city prices down</h3><ul><li>Competitors on every corner</li><li>Lots of gallons to spread bills over</li></ul></div>
+          <div><h3>Pushes city prices up</h3><ul><li>Expensive land and wages</li><li>Sometimes local taxes or special fuel blends</li></ul></div>
+        </div>
+        <p>So it can go either way. Across U.S. counties, denser places have slightly cheaper gas on average. But a study of Santa Barbara County, California linked rural stations to lower prices, and found the highest ones near freeways.</p>
+        <p>Which part of the country you&rsquo;re in matters far more. In the last week of 2026, regular averaged $2.90 on the Gulf Coast and $4.42 on the West Coast.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>5</span>What the algorithms do</h2>
+        <p>Many stations now let software pick the price. It takes in past sales, rivals&rsquo; prices and things like the weather, tries a price, sees what sells, and adjusts. Here&rsquo;s a toy version with two stations. Pick a rule for each:</p>
+        <div class="controls">
+          <label>Station A (teal) <select id="rule-a"><option value="undercut">Undercut: go 2¢ below the other</option><option value="match">Match: copy the other exactly</option></select></label>
+          <label>Station B (orange) <select id="rule-b"><option value="undercut">Undercut: go 2¢ below the other</option><option value="match">Match: copy the other exactly</option></select></label>
+        </div>
+        <p class="status" aria-live="polite"><strong id="war-margin"></strong> <span id="war-text"></span></p>
+        <svg class="chart" viewBox="0 0 480 332" role="img" aria-label="Prices at two stations over 60 days"><line class="grid" x1="52" x2="468" y1="280" y2="280" /><text class="tick" x="44" y="285" text-anchor="end">$2.70</text><line class="grid" x1="52" x2="468" y1="228" y2="228" /><text class="tick" x="44" y="233" text-anchor="end">$2.80</text><line class="grid" x1="52" x2="468" y1="176" y2="176" /><text class="tick" x="44" y="181" text-anchor="end">$2.90</text><line class="grid" x1="52" x2="468" y1="124" y2="124" /><text class="tick" x="44" y="129" text-anchor="end">$3.00</text><line class="grid" x1="52" x2="468" y1="72" y2="72" /><text class="tick" x="44" y="77" text-anchor="end">$3.10</text><line class="grid" x1="52" x2="468" y1="20" y2="20" /><text class="tick" x="44" y="25" text-anchor="end">$3.20</text><text class="tick" x="52" y="300" text-anchor="middle">0</text><text class="tick" x="191" y="300" text-anchor="middle">20</text><text class="tick" x="329" y="300" text-anchor="middle">40</text><text class="tick" x="468" y="300" text-anchor="middle">60</text><line class="axis" stroke-dasharray="6 4" x1="52" x2="468" y1="228" y2="228" /><text class="note" x="462" y="246" text-anchor="end">What the gas cost them</text><polyline id="station-0" class="steel" /><polyline id="station-1" class="aluminum" /><text class="tick" x="260" y="324" text-anchor="middle">Day</text></svg>
+        <p>With undercutting you get a sawtooth: a slow slide, then a sudden jump. Real cities do this, especially in the Midwest.</p>
+        <p>Set <strong>both</strong> to match and the price war ends, without the stations ever talking. Something similar showed up in Germany. Where an area had two stations and only one used pricing software, markups didn&rsquo;t change. Where both did, they rose about <strong>28%</strong>, starting about a year in. The researchers think the software learned not to start price wars.</p>
+        <p class="panel__note">The two-station game is made up to show the idea. Real pricing software is private, and nobody outside knows its exact rules.</p>
+      </section>
+
+      <section class="panel panel--takeaway">
+        <h2><span>6</span>So how do you pay less?</h2>
+        <ul>
+          <li><strong>Skip the highway exit.</strong> Drive a few minutes into town, where stations compete.</li>
+          <li><strong>Look for clusters.</strong> Several stations at one intersection keep each other honest.</li>
+          <li><strong>Fill up when oil jumps.</strong> The pump usually follows over the next days and weeks.</li>
+          <li><strong>Wait when oil drops.</strong> Prices come down slowly, so there&rsquo;s no rush.</li>
+        </ul>
+      </section>
+
+      <div class="sources">
+        <h2>Sources</h2>
+        <ul>
+          <li><a href="https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php">Factors affecting gasoline prices</a> (U.S. Energy Information Administration)</li>
+          <li><a href="https://www.eia.gov/petroleum/gasdiesel/">Gasoline and diesel fuel update</a> (EIA, week of December 28, 2026)</li>
+          <li><a href="https://www.convenience.org/stay-current/conveniencecorner/who-makes-money-selling-gas">Who makes money selling gas?</a> (National Association of Convenience Stores)</li>
+          <li><a href="https://pos.toasttab.com/blog/on-the-line/how-much-do-gas-stations-make">How much do gas stations make?</a> (Toast, citing The Hustle)</li>
+          <li><a href="https://www.stlouisfed.org/on-the-economy/2026/aug/when-oil-prices-drop-why-do-gasoline-prices-stay-elevated">When oil prices drop, why do gasoline prices stay elevated?</a> (St. Louis Fed)</li>
+          <li><a href="https://arxiv.org/abs/1706.07467">Spatial variability of fuel prices in the United States</a> (Bergeaud and Raimbault)</li>
+          <li><a href="https://news.ucsb.edu/2019/019365/location-and-competition">Location and competition</a> (UC Santa Barbara)</li>
+          <li><a href="https://www.ftc.gov/sites/default/files/documents/reports/edgeworth-price-cycles-gasoline-evidence-u.s./wp303_0.pdf">Edgeworth price cycles in gasoline</a> (Federal Trade Commission)</li>
+          <li><a href="https://conference.nber.org/conf_papers/f143926/f143926.pdf">Algorithmic pricing and competition in German gasoline</a> (Assad, Clark, Ershov and Xu)</li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section__inner">
+        <a class="site-footer__resume" href="../assets/resume.pdf" target="_blank" rel="noreferrer">View my resume</a>
+        <p>&copy; 2026 Cameron Potter</p>
+      </div>
+    </footer>
+    <script type="module" src="../scripts/curiosities/gas-stations.js"></script>
+  </body>
+</html>
