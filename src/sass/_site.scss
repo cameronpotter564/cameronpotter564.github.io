@@ -68,8 +68,7 @@ body {
         font-size: 1.3rem;
       }
       a:nth-child(1),
-      a:nth-child(3),
-      a:nth-child(4) {
+      a:nth-child(3) {
         display: none; // only Projects and Resume on small phones
       }
     }
