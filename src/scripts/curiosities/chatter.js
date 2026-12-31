@@ -16,6 +16,8 @@ onChange(["speed", "depth"], () => {
   const stable = depth < limit(rpm);
   $("speed-value").textContent = `${rpm.toLocaleString("en-US")} rpm`;
   $("depth-value").textContent = `${depth.toFixed(1)}× safe depth`;
+  // 1,500 Hz and 3 teeth, the example tool on the page.
+  $("waves").textContent = ((60 * 1500) / (3 * rpm)).toFixed(1);
   $("dot").setAttribute("cx", X(rpm));
   $("dot").setAttribute("cy", Y(depth));
   setStatus("verdict", stable, stable ? "Stable: the vibration dies out" : "Chatter: the vibration feeds itself");

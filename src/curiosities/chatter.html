@@ -69,6 +69,7 @@
           <label>Spindle speed <output id="speed-value"></output><input id="speed" type="range" min="5000" max="33000" step="250" value="20000" /></label>
           <label>Depth of cut <output id="depth-value"></output><input id="depth" type="range" min="0.2" max="6" step="0.1" value="3" /></label>
         </div>
+        <p>Between one tooth and the next, the tool vibrates <strong id="waves"></strong> times.</p>
         <p id="verdict" class="status" aria-live="polite"></p>
         <svg class="chart" viewBox="0 0 480 332" role="img" aria-label="Stability lobe diagram: spindle speed across, depth of cut up. Tall stable pockets sit between chatter zones, and they get wider at higher speeds."><line class="grid" x1="52" x2="468" y1="280" y2="280" /><text class="tick" x="44" y="285" text-anchor="end">0</text><line class="grid" x1="52" x2="468" y1="237" y2="237" /><text class="tick" x="44" y="242" text-anchor="end">1</text><line class="grid" x1="52" x2="468" y1="193" y2="193" /><text class="tick" x="44" y="198" text-anchor="end">2</text><line class="grid" x1="52" x2="468" y1="150" y2="150" /><text class="tick" x="44" y="155" text-anchor="end">3</text><line class="grid" x1="52" x2="468" y1="107" y2="107" /><text class="tick" x="44" y="112" text-anchor="end">4</text><line class="grid" x1="52" x2="468" y1="63" y2="63" /><text class="tick" x="44" y="68" text-anchor="end">5</text><line class="grid" x1="52" x2="468" y1="20" y2="20" /><text class="tick" x="44" y="25" text-anchor="end">6</text><polygon id="lobe-area" class="area bad-zone" /><polyline id="lobe-line" class="steel" /><text class="tick" x="66" y="300" text-anchor="middle">5K</text><text class="tick" x="135" y="300" text-anchor="middle">10K</text><text class="tick" x="205" y="300" text-anchor="middle">15K</text><text class="tick" x="274" y="300" text-anchor="middle">20K</text><text class="tick" x="343" y="300" text-anchor="middle">25K</text><text class="tick" x="413" y="300" text-anchor="middle">30K</text><text class="label" x="267" y="60" text-anchor="middle">Chatter</text><text class="label" x="330" y="262" text-anchor="middle">Stable</text><circle id="dot" class="dot" r="8" /><text class="tick" x="260" y="324" text-anchor="middle">Spindle speed (rpm)</text></svg>
         <p>How the tool moves after one small bump at those settings:</p>
@@ -83,8 +84,27 @@
         <p>For the example tool that&rsquo;s 30,000, then 15,000, then 10,000 rpm. The first pocket is the biggest, and they shrink as you slow down.</p>
       </section>
 
+      <section class="panel">
+        <h2><span>5</span>Why do the pockets shrink at slow speeds?</h2>
+        <p>Because more vibration fits between one tooth and the next. The tool rings at about the same rate no matter how fast it spins. Slow the spindle, and it gets through more waves before the next tooth arrives.</p>
+        <p>A sweet spot is any speed where a <strong>whole number</strong> of waves fits. Here&rsquo;s how far apart those speeds are for the example tool:</p>
+        <div class="bar-list">
+          <span>1 to 2 waves</span><span><span class="bar" style="width: 45%"></span>15,000 rpm</span>
+          <span>2 to 3 waves</span><span><span class="bar" style="width: 15%"></span>5,000 rpm</span>
+          <span>3 to 4 waves</span><span><span class="bar" style="width: 7.5%"></span>2,500 rpm</span>
+          <span>6 to 7 waves</span><span><span class="bar" style="width: 2.1%"></span>714 rpm</span>
+        </div>
+        <p>So at slow speeds the chatter lobes crowd together. That shrinks each pocket two ways:</p>
+        <ul>
+          <li><strong>Narrower.</strong> The next chatter lobe is only a small speed change away.</li>
+          <li><strong>Shorter.</strong> Neighboring lobes overlap lower down, which cuts the top off the pocket between them.</li>
+        </ul>
+        <p>It also makes the timing touchy. Drop the speed 10% from 30,000 rpm, and the next tooth lands about a tenth of a wave off. Drop it 10% from 5,000 rpm, and it lands two thirds of a wave off, because the error adds up over six waves.</p>
+        <p><strong>One exception:</strong> at very slow speeds, the back of each cutting edge rubs on the wavy surface and soaks up the vibration, like a shock absorber. That&rsquo;s called <strong>process damping</strong>, and it lets you cut deeper again. The diagram above leaves it out.</p>
+      </section>
+
       <section class="panel panel--takeaway">
-        <h2><span>5</span>So what do you do about it?</h2>
+        <h2><span>6</span>So what do you do about it?</h2>
         <ul>
           <li><strong>Change the speed, not just the depth.</strong> Going <em>faster</em> is often the fix, because it can move you into a pocket.</li>
           <li><strong>Take a shallower cut.</strong> Below the bottom of the lobes, every speed is stable.</li>
@@ -99,6 +119,7 @@
         <ul>
           <li><a href="https://www.mm.bme.hu/~stepan/mm/journal2008/altintas_stepan_merdol_dombovari_CIRP.pdf">Chatter stability of milling in frequency and discrete time domain</a> (Altintas, Stepan, Merdol and Dombovari)</li>
           <li><a href="https://moldmakingtechnology.com/articles/chatter-myths-pieces-of-the-puzzle-in-maximized-machining">Chatter myths: pieces of the puzzle in maximized machining</a> (MoldMaking Technology)</li>
+          <li><a href="https://mmsonline.com/articles/how-process-damping-impacts-milling-stability">How process damping impacts milling stability</a> (Modern Machine Shop)</li>
         </ul>
       </div>
     </main>
