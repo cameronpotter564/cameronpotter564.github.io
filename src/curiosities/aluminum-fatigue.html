@@ -100,7 +100,48 @@
       </section>
 
       <section class="panel">
-        <h2><span>4</span>By weight, it&rsquo;s closer than it looks</h2>
+        <h2><span>4</span>Why corners crack first</h2>
+        <p>Stress flows through a part like water around a rock. It has to squeeze past any hole or notch, and it crowds up at the edge. Here&rsquo;s a wide plate being pulled up and down, with a hole in the middle. Make the hole sharper:</p>
+        <div class="controls">
+          <label>Tip radius <output id="tip-value"></output><input id="tip" type="range" min="0.1" max="10" step="0.1" value="10" /></label>
+        </div>
+        <svg class="chart" viewBox="0 0 480 240" role="img" aria-label="Plate with a hole that gets thinner and sharper as the tip radius shrinks"><rect x="110" y="30" width="260" height="180" style="fill: #dfe3e8" /><ellipse id="hole" cx="240" cy="120" rx="60" ry="60" style="fill: #fff" /><circle class="aluminum-dot" cx="180" cy="120" r="6" /><circle class="aluminum-dot" cx="300" cy="120" r="6" /><path d="M240 24V4m-6 6l6-6l6 6M240 216v20m-6-6l6 6l6-6" style="fill: none; stroke: #292747; stroke-width: 2.5" /></svg>
+        <p class="status" aria-live="polite">Stress at the orange dots: <strong id="kt"></strong> the stress in the rest of the plate</p>
+        <div class="equation">
+          <p class="formula"><i>K</i><sub>t</sub> = 1 + 2&radic;( <i>a</i> &divide; &rho; )</p>
+          <p><strong>In words:</strong> a wide hole with a sharp tip crowds the stress the most.</p>
+          <dl>
+            <div><dt><i>K</i><sub>t</sub></dt><dd><strong>Stress concentration factor.</strong> How many times higher the stress is at the edge. No units.</dd></div>
+            <div><dt><i>a</i></dt><dd><strong>Half the width</strong> of the hole, measured across the pull, in mm. Here it&rsquo;s 10.</dd></div>
+            <div><dt>&rho;</dt><dd><strong>Radius at the tip</strong>, in mm. The Greek letter rho. For a round hole it equals <i>a</i>, so you get 1 + 2 = 3.</dd></div>
+          </dl>
+        </div>
+        <p>Even a perfectly round hole triples it. So a plate loaded at a comfortable 50 MPa feels 150 MPa at the edge of a drilled hole, and that&rsquo;s where the crack starts. It&rsquo;s also why people drill a small hole at the end of a crack to slow it down: it swaps a razor-sharp tip for a round one.</p>
+        <p class="panel__note">For a hole 20 mm wide in a very wide, thin plate that stays elastic. In fatigue tests the effect is usually a bit milder than this number.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>5</span>The crack speeds up</h2>
+        <p>A crack makes its own stress worse. The longer it gets, the harder its tip is pulled, so the faster it grows. For most of the part&rsquo;s life it looks like nothing is happening. This follows a crack from 0.5 mm to 20 mm:</p>
+        <svg class="chart" viewBox="0 0 480 332" role="img" aria-label="Crack length stays small for most of the life, then shoots up at the end"><line class="grid" x1="52" x2="468" y1="280.0" y2="280.0" /><text class="tick" x="44" y="285.0" text-anchor="end">0</text><line class="grid" x1="52" x2="468" y1="215.0" y2="215.0" /><text class="tick" x="44" y="220.0" text-anchor="end">5</text><line class="grid" x1="52" x2="468" y1="150.0" y2="150.0" /><text class="tick" x="44" y="155.0" text-anchor="end">10</text><line class="grid" x1="52" x2="468" y1="85.0" y2="85.0" /><text class="tick" x="44" y="90.0" text-anchor="end">15</text><line class="grid" x1="52" x2="468" y1="20.0" y2="20.0" /><text class="tick" x="44" y="25.0" text-anchor="end">20</text><text class="tick" x="52.0" y="300" text-anchor="middle">0%</text><text class="tick" x="156.0" y="300" text-anchor="middle">25%</text><text class="tick" x="260.0" y="300" text-anchor="middle">50%</text><text class="tick" x="364.0" y="300" text-anchor="middle">75%</text><text class="tick" x="468.0" y="300" text-anchor="end">100%</text><polyline class="aluminum" points="52.0,273.5 89.8,272.4 120.0,271.3 145.0,270.1 166.0,269.0 184.0,267.9 199.7,266.8 213.5,265.7 225.8,264.5 236.8,263.4 246.7,262.3 255.8,261.2 264.1,260.1 271.7,258.9 278.7,257.8 285.2,256.7 291.3,255.6 296.9,254.4 302.2,253.3 307.2,252.2 311.8,251.1 316.3,250.0 320.4,248.8 324.4,247.7 328.1,246.6 331.7,245.5 335.1,244.4 338.3,243.2 341.4,242.1 344.4,241.0 344.4,241.0 357.6,235.3 368.6,229.7 377.8,224.0 385.7,218.3 392.6,212.7 398.7,207.0 404.1,201.3 408.9,195.7 413.3,190.0 417.3,184.3 421.0,178.7 424.3,173.0 427.4,167.3 430.3,161.7 433.0,156.0 435.5,150.3 437.8,144.7 440.0,139.0 442.1,133.3 444.1,127.7 445.9,122.0 447.7,116.3 449.3,110.7 450.9,105.0 452.4,99.3 453.8,93.7 455.2,88.0 456.5,82.3 457.8,76.7 459.0,71.0 460.1,65.3 461.3,59.7 462.3,54.0 463.4,48.3 464.4,42.7 465.3,37.0 466.2,31.3 467.1,25.7 468.0,20.0" /><circle class="dot" cx="389.9" cy="215.0" r="6" /><text class="note" x="379.9" y="203.0" text-anchor="end">5 mm long, 81% of life gone</text><text class="note" x="58" y="16">Crack length (mm)</text><text class="tick" x="260" y="324" text-anchor="middle">Share of life used up</text></svg>
+        <p>Getting from half a millimeter to one millimeter takes over a third of the whole life. Going from 10 to 20 takes 8%. So by the time a crack is easy to see, there isn&rsquo;t much time left. That&rsquo;s why aircraft get inspected on a schedule, with tools that find cracks too small to spot by eye.</p>
+        <div class="equation">
+          <p class="formula">d<i>a</i>/d<i>N</i> = <i>C</i> (&Delta;<i>K</i>)<sup><i>m</i></sup></p>
+          <p><strong>In words:</strong> each cycle makes the crack a tiny bit longer, and the harder the tip is pulled, the bigger that bit is.</p>
+          <dl>
+            <div><dt>d<i>a</i>/d<i>N</i></dt><dd><strong>Growth per cycle.</strong> The d&rsquo;s mean &ldquo;a tiny change in&rdquo;, so it&rsquo;s a bit of crack length for each bit of cycles.</dd></div>
+            <div><dt><i>a</i></dt><dd><strong>Crack length.</strong></dd></div>
+            <div><dt><i>N</i></dt><dd><strong>Number of cycles.</strong></dd></div>
+            <div><dt>&Delta;<i>K</i></dt><dd><strong>Stress intensity range.</strong> How hard the crack tip gets pulled each cycle. It&rsquo;s about &Delta;&sigma;&radic;(&pi;<i>a</i>), the swing in stress times the square root of crack length.</dd></div>
+            <div><dt><i>C</i>, <i>m</i></dt><dd><strong>Measured in a lab</strong> for each metal. They come from testing, not theory.</dd></div>
+          </dl>
+        </div>
+        <p>This is the <strong>Paris law</strong>. The power <i>m</i> is around 3 for many metals. That makes stress extremely expensive: raise it 25% and cracks grow about twice as fast.</p>
+        <p class="panel__note">Calculated with <i>m</i> = 3, a steady repeating load, and no change in the crack&rsquo;s shape factor.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>6</span>By weight, it&rsquo;s closer than it looks</h2>
         <p>Aluminum is about a third the density of steel. Divide fatigue strength by density and most of the gap closes:</p>
         <table class="bars">
           <thead><tr><th>Metal</th><th>Fatigue strength</th><th>Density</th><th>Strength &divide; density</th></tr></thead>
@@ -112,8 +153,32 @@
         <p class="panel__note">Aluminum&rsquo;s value is at 500 million cycles.</p>
       </section>
 
+      <section class="panel">
+        <h2><span>7</span>Adding up real life</h2>
+        <p>Lab tests repeat one load. Real parts get a mix of small bumps and big hits. A simple way to handle that is <strong>Miner&rsquo;s rule</strong>: figure out what share of the part&rsquo;s life each kind of load uses, and add up the shares. Say it&rsquo;s a suspension arm:</p>
+        <table class="legend legend--numbers">
+          <tbody>
+            <tr><th>Load</th><td><strong>Happened</strong></td><td><strong>Would last</strong></td><td><strong>Used</strong></td></tr>
+            <tr><th>Smooth track</th><td>2,000,000</td><td>10,000,000</td><td>20%</td></tr>
+            <tr><th>Curbs</th><td>30,000</td><td>100,000</td><td>30%</td></tr>
+            <tr><th>Big hits</th><td>200</td><td>1,000</td><td>20%</td></tr>
+          </tbody>
+        </table>
+        <div class="equation">
+          <p class="formula"><i>n</i>&#8321;/<i>N</i>&#8321; + <i>n</i>&#8322;/<i>N</i>&#8322; + &hellip; = 1</p>
+          <p><strong>In words:</strong> when the shares add up to 1, expect it to fail.</p>
+          <dl>
+            <div><dt><i>n</i></dt><dd><strong>Cycles that happened</strong> at one load level.</dd></div>
+            <div><dt><i>N</i></dt><dd><strong>Cycles it would last</strong> if that were the only load.</dd></div>
+            <div><dt>1, 2&hellip;</dt><dd>One pair for each kind of load.</dd></div>
+          </dl>
+        </div>
+        <p>That&rsquo;s 70% gone, so plan to replace it soon. Notice that 200 big hits did as much damage as 2 million smooth cycles.</p>
+        <p class="panel__note">The numbers are made up. Miner&rsquo;s rule is a rough guide, since it ignores what order the loads come in, so engineers retire parts well before 100%.</p>
+      </section>
+
       <section class="panel panel--takeaway">
-        <h2><span>5</span>So what do you do about it?</h2>
+        <h2><span>8</span>So what do you do about it?</h2>
         <ul>
           <li><strong>Steel:</strong> keep the stress under the limit and fatigue mostly stops being the problem.</li>
           <li><strong>Aluminum:</strong> give the part a lifespan. Estimate its cycles, inspect it, and replace it before it runs out.</li>
@@ -132,6 +197,8 @@
           <li><a href="https://makeitfrom.com/material-properties/Normalized-4130-Cr-Mo-Steel">Normalized 4130 steel properties</a> (MakeItFrom)</li>
           <li><a href="https://catalog.lib.kyushu-u.ac.jp/opac_download_md/1866299/eng2696.pdf">Roles of interstitial carbon on fatigue crack resistance of ferritic steels</a> (Kyushu University)</li>
           <li><a href="https://en.wikipedia.org/wiki/Fatigue_limit">Fatigue limit</a> (Wikipedia)</li>
+          <li><a href="https://www.polyu.edu.hk/aae/AAEVirtualLab/modules/fatigue-crack-growth/stress-concentration.html">Stress concentration at holes and cracks</a> (Hong Kong Polytechnic University)</li>
+          <li><a href="https://en.wikipedia.org/wiki/Paris%27_law">Paris&rsquo; law</a> (Wikipedia)</li>
         </ul>
       </div>
     </main>
@@ -142,5 +209,6 @@
         <p>&copy; 2026 Cameron Potter</p>
       </div>
     </footer>
+    <script type="module" src="../scripts/curiosities/aluminum-fatigue.js"></script>
   </body>
 </html>

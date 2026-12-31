@@ -54,7 +54,24 @@
       </section>
 
       <section class="panel">
-        <h2><span>2</span>R-value: how hard it is to get through</h2>
+        <h2><span>2</span>Why the pockets have to be tiny</h2>
+        <p>An empty wall is already full of air. So why bother with the fluff? Because air only insulates when it can&rsquo;t move:</p>
+        <ul>
+          <li><strong>Big gap.</strong> Warm air has room to rise on one side and sink on the other. It turns into a conveyor belt for heat.</li>
+          <li><strong>Small pocket.</strong> The air drags on the walls around it and can&rsquo;t get moving. Now heat has to pass from molecule to molecule, which is slow.</li>
+          <li><strong>Pocket smaller than a molecule&rsquo;s own path.</strong> Air molecules hit the walls before they hit each other, so they barely pass heat along at all.</li>
+        </ul>
+        <p>That last one is how <strong>aerogel</strong> beats still air at its own game:</p>
+        <div class="bar-list">
+          <span>Open air</span><span><i class="bar" style="width: 60%"></i>25</span>
+          <span>Air in a 30 nm pore</span><span><i class="bar" style="width: 12%"></i>5</span>
+        </div>
+        <p>Same gas, a fifth of the heat flow, just from being trapped in something small enough. A 30 nanometer pore is a couple thousand times thinner than a hair.</p>
+        <p class="panel__note">Conductivity in mW/m&middot;K, lower is better. The aerogel itself lands in between, because some heat still travels through its solid skeleton.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>3</span>R-value: how hard it is to get through</h2>
         <p>R-value measures resistance to heat flow. Twice the R means half the heat gets through. Here&rsquo;s the R-value of one inch of each material:</p>
         <div class="bar-list">
           <span>Concrete</span><span><i class="bar" style="width: 0.5%"></i>0.08</span>
@@ -65,12 +82,43 @@
           <span>Polyiso foam</span><span><i class="bar" style="width: 38.3%"></i>5.8</span>
           <span>Silica aerogel</span><span><i class="bar" style="width: 68.0%"></i>10.3</span>
         </div>
-        <p class="formula">R = thickness &divide; conductivity</p>
+        <div class="equation">
+          <p class="formula"><i>R</i> = <i>L</i> &divide; <i>k</i></p>
+          <p><strong>In words:</strong> make it thicker, or use something that carries heat poorly, and it resists more. Double the thickness and you double R.</p>
+          <dl>
+            <div><dt><i>R</i></dt><dd><strong>R-value.</strong> How well this layer resists heat. In ft&sup2;&middot;&deg;F&middot;h/BTU, which people shorten to &ldquo;R-13&rdquo;.</dd></div>
+            <div><dt><i>L</i></dt><dd><strong>Thickness</strong> of the layer, in inches. It&rsquo;s the length heat has to travel.</dd></div>
+            <div><dt><i>k</i></dt><dd><strong>Conductivity.</strong> How easily the material itself passes heat. Fiberglass is about 0.31 and concrete is about 12, in BTU&middot;in/(h&middot;ft&sup2;&middot;&deg;F). Lower is better.</dd></div>
+          </dl>
+        </div>
+        <p><strong>Try it:</strong> 4 inches of fiberglass is 4 &divide; 0.31, or about R-13.</p>
         <p class="panel__note">Typical values in US units (ft&sup2;&middot;&deg;F&middot;h/BTU). They vary by product. To stack layers, add their R-values.</p>
       </section>
 
       <section class="panel">
-        <h2><span>3</span>Every inch helps less than the last</h2>
+        <h2><span>4</span>Work one out by hand</h2>
+        <p>One formula covers any flat wall:</p>
+        <div class="equation">
+          <p class="formula"><i>Q</i> = <i>A</i> &times; &Delta;<i>T</i> &divide; <i>R</i></p>
+          <p><strong>In words:</strong> heat leaks faster through a bigger wall, or on a colder day, and slower through better insulation.</p>
+          <dl>
+            <div><dt><i>Q</i></dt><dd><strong>Heat flow.</strong> How much heat gets through every hour, in BTU/h. One BTU is about the heat from burning one match.</dd></div>
+            <div><dt><i>A</i></dt><dd><strong>Area</strong> of the wall, in square feet.</dd></div>
+            <div><dt>&Delta;<i>T</i></dt><dd><strong>Temperature difference</strong> between the two sides, in &deg;F. The triangle is the Greek letter delta, and it means &ldquo;change in&rdquo;.</dd></div>
+            <div><dt><i>R</i></dt><dd><strong>R-value</strong> of everything in the way, added up.</dd></div>
+          </dl>
+        </div>
+        <ol class="steps">
+          <li>A wall section is 100 square feet. Inside is 70&nbsp;&deg;F and outside is 30&nbsp;&deg;F, so the difference is 40.</li>
+          <li>4 inches of fiberglass at R-3.2 per inch is R-12.8.</li>
+          <li>100 &times; 40 &divide; 12.8 = <strong>313 BTU per hour</strong>.</li>
+          <li>One watt is 3.41 BTU per hour, so that&rsquo;s about <strong>92 watts</strong>. It&rsquo;s like leaving an old light bulb on, just for that one piece of wall.</li>
+        </ol>
+        <p>If it reminds you of a circuit, it should. Temperature difference acts like voltage, heat flow like current, and R like resistance. Layers in a row add up, just like resistors in series.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>5</span>Every inch helps less than the last</h2>
         <p>This is the heat escaping through 100 square feet when it&rsquo;s 40&nbsp;&deg;F colder outside:</p>
         <div class="controls">
           <label>Fiberglass <output id="inches-value"></output><input id="inches" type="range" min="1" max="16" step="1" value="4" /></label>
@@ -85,7 +133,7 @@
       </section>
 
       <section class="panel">
-        <h2><span>4</span>Heat finds the shortcut</h2>
+        <h2><span>6</span>Heat finds the shortcut</h2>
         <p>Heat doesn&rsquo;t have to go through the insulation. It can go around it, through the studs. This is called <strong>thermal bridging</strong>.</p>
         <div class="stats">
           <div><strong>R-11</strong>3.5 inches of fiberglass on its own</div>
@@ -95,8 +143,39 @@
         <p class="panel__note">The R-9 is calculated from the two materials side by side, ignoring drywall and siding.</p>
       </section>
 
+      <section class="panel">
+        <h2><span>7</span>Build a wall</h2>
+        <p>Here&rsquo;s a whole 2&times;4 wall, from the air in the room to the air outside. It&rsquo;s 70&nbsp;&deg;F in and 30&nbsp;&deg;F out:</p>
+        <div class="controls">
+          <label>Between the studs <select id="cavity"><option value="11">R-11 fiberglass</option><option value="13">R-13 fiberglass</option><option value="15">R-15 high density</option></select></label>
+          <label>Foam board outside the studs <output id="foam-value"></output><input id="foam" type="range" min="0" max="3" step="0.5" value="0" /></label>
+          <label>Share of the wall that is wood <output id="studs-value"></output><input id="studs" type="range" min="0" max="30" step="5" value="25" /></label>
+        </div>
+        <div class="stats stats--three" aria-live="polite">
+          <div><strong id="wall-r"></strong>real R-value of the whole wall</div>
+          <div><strong id="wall-heat"></strong>escaping through 100 square feet</div>
+          <div><strong id="sheath"></strong>on the inside face of the outer wood panel</div>
+        </div>
+        <svg class="chart" viewBox="0 0 480 300" role="img" aria-label="Temperature falling from 70 degrees inside to 30 degrees outside, layer by layer"><g id="wall-layers"></g><line class="grid" x1="40" x2="470" y1="50" y2="50" /><line class="grid" x1="40" x2="470" y1="250" y2="250" /><text class="tick" x="34" y="55" text-anchor="end">70&deg;</text><text class="tick" x="34" y="255" text-anchor="end">30&deg;</text><polyline id="wall-line" class="aluminum" /><text class="note" x="40" y="24">Room</text><text class="note" x="470" y="24" text-anchor="end">Outside</text><text class="tick" x="255" y="284" text-anchor="middle">Temperature through the wall</text></svg>
+        <p>The line drops steeply through layers that resist heat and stays nearly flat through ones that don&rsquo;t. Most of the 40 degrees disappears inside the fluff.</p>
+        <p>The studs and the insulation sit side by side, so heat takes both paths at once. You can&rsquo;t average their R-values. You average how easily each path <em>leaks</em>, then flip it back:</p>
+        <div class="equation">
+          <p class="formula">1 &divide; <i>R</i><sub>wall</sub> = <i>f</i> &divide; <i>R</i><sub>stud</sub> + (1 &minus; <i>f</i>) &divide; <i>R</i><sub>gap</sub></p>
+          <p><strong>In words:</strong> add up the leaks through each path, counting each one by how much of the wall it covers.</p>
+          <dl>
+            <div><dt><i>R</i><sub>wall</sub></dt><dd>The real R-value of the whole wall.</dd></div>
+            <div><dt><i>f</i></dt><dd><strong>Fraction</strong> of the wall that&rsquo;s wood. 25% is 0.25.</dd></div>
+            <div><dt><i>R</i><sub>stud</sub></dt><dd>Total R going through a stud, with the drywall and siding included.</dd></div>
+            <div><dt><i>R</i><sub>gap</sub></dt><dd>Total R going through the insulation between the studs.</dd></div>
+            <div><dt>1 &divide; <i>R</i></dt><dd>Called the <strong>U-factor</strong>. It measures leaking instead of resisting, so lower is better. Windows are rated this way.</dd></div>
+          </dl>
+        </div>
+        <p>Now add foam and watch two things. The real R-value jumps by more than the sticker would suggest, because foam covers the studs too. And the wood panel gets <em>warmer</em>. That matters, since moist indoor air that leaks into a wall condenses on cold wood and can rot it.</p>
+        <p class="panel__note">Layers from inside to out: air film R-0.68, drywall 0.45, studs or insulation, OSB panel 0.68, foam at R-5 per inch, vinyl siding 0.61, air film 0.17. Studs are counted at R-4.9. The temperature line follows a path between the studs.</p>
+      </section>
+
       <section class="panel panel--takeaway">
-        <h2><span>5</span>So what do you do about it?</h2>
+        <h2><span>8</span>So what do you do about it?</h2>
         <ul>
           <li><strong>Don&rsquo;t squish it.</strong> Compressed insulation loses total R-value, because you&rsquo;re pushing out the air that does the work.</li>
           <li><strong>Seal leaks.</strong> Insulation needs still air, and a draft carries heat right past it.</li>
@@ -111,6 +190,8 @@
         <ul>
           <li><a href="https://www.ornl.gov/sites/default/files/Insulation-FactSheet-2008.pdf">Insulation Fact Sheet</a> (Oak Ridge National Laboratory)</li>
           <li><a href="https://en.wikipedia.org/wiki/R-value_(insulation)">R-value (insulation)</a> (Wikipedia)</li>
+          <li><a href="https://www.archtoolbox.com/r-values/">R-values of common materials</a> (Archtoolbox)</li>
+          <li><a href="https://en.wikipedia.org/wiki/Aerogel">Aerogel</a> (Wikipedia)</li>
         </ul>
       </div>
     </main>

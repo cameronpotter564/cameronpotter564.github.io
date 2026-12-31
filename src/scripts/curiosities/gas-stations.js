@@ -49,3 +49,11 @@ onChange(["gallons"], () => {
   $("gallons-value").textContent = `${gallons.toLocaleString("en-US")} gallons`;
   $("per-gallon").textContent = `${Math.round((60000 / gallons))}¢`;
 });
+
+// 3. How much more a station must sell to make up for a price cut.
+const MARGIN = 20; // cents per gallon
+onChange(["cut"], () => {
+  const cut = +$("cut").value;
+  $("cut-value").textContent = `${cut}¢ a gallon`;
+  $("more").textContent = `${Math.round((cut / (MARGIN - cut)) * 100)}%`;
+});

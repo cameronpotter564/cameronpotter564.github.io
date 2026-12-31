@@ -29,3 +29,13 @@ onChange(["speed", "depth"], () => {
   $("trace").setAttribute("points", toPoints(path));
   $("trace").classList.toggle("bad", !stable);
 });
+
+// Sweet spots: speeds where a whole number of vibrations fits between teeth.
+onChange(["tool-hz", "tool-teeth"], () => {
+  const hz = +$("tool-hz").value;
+  const teeth = +$("tool-teeth").value;
+  $("tool-hz-value").textContent = `${hz.toLocaleString("en-US")} Hz`;
+  $("tool-teeth-value").textContent = teeth;
+  const speeds = [1, 2, 3, 4, 5].map((waves) => Math.round((60 * hz) / (teeth * waves)));
+  $("sweet").textContent = `${speeds.map((s) => s.toLocaleString("en-US")).join(", ")} rpm`;
+});

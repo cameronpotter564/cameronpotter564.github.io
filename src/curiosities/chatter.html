@@ -80,8 +80,25 @@
       <section class="panel">
         <h2><span>4</span>Where the sweet spots are</h2>
         <p>The tall pockets appear where the teeth hit in step with the tool&rsquo;s natural frequency:</p>
-        <p class="formula">rpm = 60 &times; natural frequency &divide; (teeth &times; 1, 2, 3&hellip;)</p>
+        <div class="equation">
+          <p class="formula"><i>n</i> = 60 <i>f</i> &divide; (<i>N</i> <i>k</i>)</p>
+          <p><strong>In words:</strong> spin at a speed where a whole number of vibrations fits between one tooth and the next.</p>
+          <dl>
+            <div><dt><i>n</i></dt><dd><strong>Spindle speed</strong> of the sweet spot, in rpm.</dd></div>
+            <div><dt>60</dt><dd>Seconds in a minute. Frequency is per second and rpm is per minute, so this converts.</dd></div>
+            <div><dt><i>f</i></dt><dd><strong>Natural frequency</strong>, how many times a second the tool rings when you tap it, in Hz.</dd></div>
+            <div><dt><i>N</i></dt><dd><strong>Number of teeth</strong>, also called flutes.</dd></div>
+            <div><dt><i>k</i></dt><dd><strong>Whole waves between teeth:</strong> 1, 2, 3 and so on. Each one gives a different pocket, and 1 is the biggest.</dd></div>
+          </dl>
+        </div>
         <p>For the example tool that&rsquo;s 30,000, then 15,000, then 10,000 rpm. The first pocket is the biggest, and they shrink as you slow down.</p>
+        <p>Put in a different tool:</p>
+        <div class="controls">
+          <label>Natural frequency <output id="tool-hz-value"></output><input id="tool-hz" type="range" min="300" max="4000" step="50" value="1500" /></label>
+          <label>Teeth <output id="tool-teeth-value"></output><input id="tool-teeth" type="range" min="1" max="8" step="1" value="3" /></label>
+        </div>
+        <p class="status" aria-live="polite">Sweet spots: <span id="sweet"></span></p>
+        <p>A longer or heavier tool rings lower, which slides every sweet spot to a slower speed. More teeth does the same, because the hits come closer together. If the first few speeds are out of your spindle&rsquo;s reach, you&rsquo;re left with the small pockets.</p>
       </section>
 
       <section class="panel">
@@ -103,8 +120,55 @@
         <p><strong>One exception:</strong> at very slow speeds, the back of each cutting edge rubs on the wavy surface and soaks up the vibration, like a shock absorber. That&rsquo;s called <strong>process damping</strong>, and it lets you cut deeper again. The diagram above leaves it out.</p>
       </section>
 
+      <section class="panel">
+        <h2><span>6</span>Is it really chatter?</h2>
+        <p>Not every noise is. A healthy cut hums at the rate its teeth hit the metal. That&rsquo;s <strong>forced vibration</strong>, and it&rsquo;s easy to work out:</p>
+        <div class="equation">
+          <p class="formula"><i>f</i><sub>tooth</sub> = <i>n</i> <i>N</i> &divide; 60</p>
+          <p><strong>In words:</strong> count how many teeth hit the metal each second.</p>
+          <dl>
+            <div><dt><i>f</i><sub>tooth</sub></dt><dd><strong>Tooth-passing frequency</strong>, the pitch of the normal hum, in Hz.</dd></div>
+            <div><dt><i>n</i></dt><dd>Spindle speed, in rpm.</dd></div>
+            <div><dt><i>N</i></dt><dd>Number of teeth.</dd></div>
+          </dl>
+        </div>
+        <p>With 3 teeth at 12,000 rpm that&rsquo;s 600 Hz, plus copies at 1,200 and 1,800. Chatter shows up as a new note that isn&rsquo;t in that family. It sits just above the tool&rsquo;s own natural frequency:</p>
+        <svg class="chart" viewBox="0 0 480 220" role="img" aria-label="Sound of a cut: gray bars at 600, 1,200 and 1,800 hertz, and a red chatter bar near 1,560 hertz"><line class="axis" x1="40" x2="470" y1="180" y2="180" /><rect x="171" y="85" width="18" height="95" rx="3" style="fill: #9aa2af" /><text class="tick" x="180" y="77" text-anchor="middle">600</text><rect x="291" y="120" width="18" height="60" rx="3" style="fill: #9aa2af" /><text class="tick" x="300" y="112" text-anchor="middle">1200</text><rect x="411" y="145" width="18" height="35" rx="3" style="fill: #9aa2af" /><text class="tick" x="420" y="137" text-anchor="middle">1800</text><rect x="363" y="50" width="18" height="130" rx="3" style="fill: #c0392b" /><text class="tick" x="372" y="42" text-anchor="middle">1560</text><text class="label" x="405" y="42" style="fill: #c0392b">chatter</text><text class="tick" x="260" y="206" text-anchor="middle">Pitch (Hz)</text></svg>
+        <p>There&rsquo;s a quick test. Change the speed a little. The normal hum shifts by the same percentage. A chatter note mostly stays put, because it belongs to the tool and not the spindle.</p>
+        <p class="panel__note">The bar heights and the exact chatter pitch are made up to show the idea. Shops do this for real with a microphone and software.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>7</span>What sets the bottom of the lobes?</h2>
+        <p>The deepest cut that&rsquo;s safe at <em>any</em> speed comes down to three things:</p>
+        <div class="equation">
+          <p class="formula"><i>b</i> &asymp; 2 <i>k</i> &zeta; (1 + &zeta;) &divide; <i>K</i></p>
+          <p><strong>In words:</strong> a stiff tool that stops ringing quickly can cut deeper, and a tougher metal cuts that down.</p>
+          <dl>
+            <div><dt><i>b</i></dt><dd><strong>Safe depth of cut</strong>, in mm. It&rsquo;s the flat bottom of the lobes, called &ldquo;1&rdquo; in this page&rsquo;s diagram.</dd></div>
+            <div><dt><i>k</i></dt><dd><strong>Stiffness</strong> of the tool at its tip, in N/mm. How hard you&rsquo;d push to bend it 1 mm.</dd></div>
+            <div><dt>&zeta;</dt><dd><strong>Damping ratio</strong>, the Greek letter zeta. How fast ringing dies out. Tools are around 0.01 to 0.05, so 1% to 5%.</dd></div>
+            <div><dt><i>K</i></dt><dd><strong>Cutting force coefficient</strong>, in N/mm&sup2;. How hard the metal pushes back for each square millimeter of chip. Steel is higher than aluminum.</dd></div>
+          </dl>
+        </div>
+        <p class="panel__note">This is the one-direction, one-tooth-at-a-time version behind the diagram. Real milling adds more geometry, but the same four things decide it.</p>
+        <ul>
+          <li><strong>Stiffness</strong> is how much the tool resists bending. Twice as stiff, twice the depth.</li>
+          <li><strong>Damping</strong> is how fast it stops ringing. In this page&rsquo;s model, going from 3% to 6% also about doubles the safe depth.</li>
+          <li><strong>The metal</strong> matters because a harder push on the tooth feeds the vibration more.</li>
+        </ul>
+        <p>Stickout is the one you control most. A tool bends like a diving board, so stiffness drops with the <strong>cube</strong> of its length. For the same tool:</p>
+        <div class="bar-list">
+          <span>3&times; diameter</span><span><i class="bar" style="width: 60%"></i>100% as stiff</span>
+          <span>4&times; diameter</span><span><i class="bar" style="width: 25.3%"></i>42%</span>
+          <span>5&times; diameter</span><span><i class="bar" style="width: 13%"></i>22%</span>
+        </div>
+        <p>Diameter works even harder in your favor, to the <strong>fourth</strong> power. Go from a 1/2 inch tool to 5/8 at the same length and it&rsquo;s about 2.4 times stiffer.</p>
+        <p class="panel__note">Counts bending of the tool alone, treated as a solid rod. Flutes, the holder and the spindle all add some give.</p>
+      </section>
+
       <section class="panel panel--takeaway">
-        <h2><span>6</span>So what do you do about it?</h2>
+        <h2><span>8</span>So what do you do about it?</h2>
         <ul>
           <li><strong>Change the speed, not just the depth.</strong> Going <em>faster</em> is often the fix, because it can move you into a pocket.</li>
           <li><strong>Take a shallower cut.</strong> Below the bottom of the lobes, every speed is stable.</li>
@@ -120,6 +184,8 @@
           <li><a href="https://www.mm.bme.hu/~stepan/mm/journal2008/altintas_stepan_merdol_dombovari_CIRP.pdf">Chatter stability of milling in frequency and discrete time domain</a> (Altintas, Stepan, Merdol and Dombovari)</li>
           <li><a href="https://moldmakingtechnology.com/articles/chatter-myths-pieces-of-the-puzzle-in-maximized-machining">Chatter myths: pieces of the puzzle in maximized machining</a> (MoldMaking Technology)</li>
           <li><a href="https://mmsonline.com/articles/how-process-damping-impacts-milling-stability">How process damping impacts milling stability</a> (Modern Machine Shop)</li>
+          <li><a href="https://www.ctemag.com/articles/science-milling-sounds">The science of milling sounds</a> (Cutting Tool Engineering)</li>
+          <li><a href="https://s3.amazonaws.com/s3.cnccookbook.com/CCCNCMillFeedsSpeedsDeflect.htm">Tool deflection and rigidity</a> (CNCCookbook)</li>
         </ul>
       </div>
     </main>

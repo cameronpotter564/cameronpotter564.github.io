@@ -49,7 +49,20 @@
       </section>
 
       <section class="panel">
-        <h2><span>2</span>What the station keeps</h2>
+        <h2><span>2</span>Four prices before you see one</h2>
+        <p>By the time gas reaches a pump, it has been priced four times:</p>
+        <ol class="steps">
+          <li><strong>Crude.</strong> A world price, set by traders. One 42-gallon barrel yields about 19 to 20 gallons of gasoline and 11 to 13 of diesel. The rest becomes things like jet fuel and asphalt.</li>
+          <li><strong>Spot.</strong> The price for a huge batch right at the refinery or pipeline.</li>
+          <li><strong>Rack.</strong> The price at a local terminal, where tanker trucks load up. It can change every day, and it&rsquo;s the number station owners watch.</li>
+          <li><strong>Street.</strong> What&rsquo;s on the sign. That&rsquo;s the rack price, plus taxes, delivery and whatever the station thinks it can charge.</li>
+        </ol>
+        <p>The big oil logo can fool you. Many stations are owned by a local dealer or a chain, which may pay to use the brand&rsquo;s name and buy its fuel. The person choosing the price could own just that one corner.</p>
+        <p><strong>Taxes</strong> get added per gallon. The federal part is 18.4 cents, and state taxes and fees averaged 33.6 cents at the start of 2026. Since they&rsquo;re mostly a flat amount, they don&rsquo;t shrink when oil gets cheap.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>3</span>What the station keeps</h2>
         <p>Stations mark gas up about 35 cents a gallon. Then the bills come out:</p>
         <div class="bar-list">
           <span>Card fees</span><span><i class="bar" style="width: 62.0%"></i>8.4&cent;</span>
@@ -66,7 +79,7 @@
       </section>
 
       <section class="panel">
-        <h2><span>3</span>Setting today&rsquo;s price</h2>
+        <h2><span>4</span>Setting today&rsquo;s price</h2>
         <ol class="steps">
           <li><strong>What will the next truckload cost?</strong> Not what the gas already in the tank cost. The station has to buy more at tomorrow&rsquo;s price.</li>
           <li><strong>What&rsquo;s across the street charging?</strong> The prices are on giant signs, and drivers will switch over a few cents.</li>
@@ -76,7 +89,27 @@
       </section>
 
       <section class="panel">
-        <h2><span>4</span>City or middle of nowhere?</h2>
+        <h2><span>5</span>Is it worth cutting the price?</h2>
+        <p>Say a station clears 20 cents on each gallon after card fees and delivery. It drops the sign a few cents to pull people in. How many more gallons does it have to sell just to end up even?</p>
+        <div class="controls">
+          <label>Price cut <output id="cut-value"></output><input id="cut" type="range" min="1" max="15" step="1" value="5" /></label>
+        </div>
+        <p class="status" aria-live="polite">It needs to sell <strong id="more"></strong> more gas to break even</p>
+        <div class="equation">
+          <p class="formula"><i>x</i> = <i>c</i> &divide; (<i>m</i> &minus; <i>c</i>)</p>
+          <p><strong>In words:</strong> what you gave up, divided by what you still make.</p>
+          <dl>
+            <div><dt><i>x</i></dt><dd><strong>Extra sales needed</strong>, as a fraction. 0.33 means 33% more gallons.</dd></div>
+            <div><dt><i>c</i></dt><dd><strong>Price cut</strong>, in cents per gallon.</dd></div>
+            <div><dt><i>m</i></dt><dd><strong>Margin</strong> before the cut, in cents per gallon. Here it&rsquo;s 20.</dd></div>
+          </dl>
+        </div>
+        <p>When margins are thin, small cuts are expensive. A nickel off a $3 gallon is under 2% to you, but it&rsquo;s a quarter of the station&rsquo;s margin. The cut can still pay off if those extra drivers walk inside and buy a drink.</p>
+        <p class="panel__note">The 20 cents is a round number based on the breakdown above: about 35 cents of markup, minus card fees and delivery.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>6</span>City or middle of nowhere?</h2>
         <p>A lone station in a small town has two things pushing its price up. There&rsquo;s nobody nearby to compete with, and the same bills get spread over fewer gallons. Try it:</p>
         <div class="controls">
           <label>Gallons sold per day <output id="gallons-value"></output><input id="gallons" type="range" min="500" max="6000" step="100" value="1000" /></label>
@@ -92,7 +125,22 @@
       </section>
 
       <section class="panel">
-        <h2><span>5</span>What the algorithms do</h2>
+        <h2><span>7</span>The trap both stations are in</h2>
+        <p>Now add the rival across the street. Together they sell 2,000 gallons a day. Whoever is cheaper gets 1,600 of them. Each one can hold its price and make 20 cents, or cut and make 15. Here&rsquo;s what Station A earns:</p>
+        <table class="legend legend--numbers">
+          <tbody>
+            <tr><th></th><td><strong>B holds</strong></td><td><strong>B cuts</strong></td></tr>
+            <tr><th>A holds</th><td>$200</td><td>$80</td></tr>
+            <tr><th>A cuts</th><td>$240</td><td>$150</td></tr>
+          </tbody>
+        </table>
+        <p>Read down each column. Whatever B does, A earns more by cutting. B is thinking the same thing. So both cut and both make $150, when they could have made $200 by leaving the sign alone. Economists call this a <strong>prisoner&rsquo;s dilemma</strong>, and it&rsquo;s good news for you.</p>
+        <p>The way out is that they play again tomorrow, and every day after. If each one knows the other will answer a cut by the afternoon, cutting stops looking smart. Prices on giant signs make that easy. They don&rsquo;t even have to talk.</p>
+        <p class="panel__note">Made-up numbers. Agreeing on prices with a rival is illegal. Watching their sign isn&rsquo;t.</p>
+      </section>
+
+      <section class="panel">
+        <h2><span>8</span>What the algorithms do</h2>
         <p>Many stations now let software pick the price. It takes in past sales, rivals&rsquo; prices and things like the weather, tries a price, sees what sells, and adjusts. Here&rsquo;s a toy version with two stations. Pick a rule for each:</p>
         <div class="controls">
           <label>Station A (teal) <select id="rule-a"><option value="undercut">Undercut: go 2¢ below the other</option><option value="match">Match: copy the other exactly</option></select></label>
@@ -106,7 +154,7 @@
       </section>
 
       <section class="panel panel--takeaway">
-        <h2><span>6</span>So how do you pay less?</h2>
+        <h2><span>9</span>So how do you pay less?</h2>
         <ul>
           <li><strong>Skip the highway exit.</strong> Drive a few minutes into town, where stations compete.</li>
           <li><strong>Look for clusters.</strong> Several stations at one intersection keep each other honest.</li>
@@ -127,6 +175,8 @@
           <li><a href="https://news.ucsb.edu/2019/019365/location-and-competition">Location and competition</a> (UC Santa Barbara)</li>
           <li><a href="https://www.ftc.gov/sites/default/files/documents/reports/edgeworth-price-cycles-gasoline-evidence-u.s./wp303_0.pdf">Edgeworth price cycles in gasoline</a> (Federal Trade Commission)</li>
           <li><a href="https://conference.nber.org/conf_papers/f143926/f143926.pdf">Algorithmic pricing and competition in German gasoline</a> (Assad, Clark, Ershov and Xu)</li>
+          <li><a href="https://www.eia.gov/tools/faqs/faq.php?id=327&amp;t=7">How much gasoline comes from a barrel?</a> (EIA)</li>
+          <li><a href="https://www.opis.com/blog/demystifying-retail-fuel-prices-and-players/">Demystifying retail fuel prices and players</a> (OPIS)</li>
         </ul>
       </div>
     </main>
